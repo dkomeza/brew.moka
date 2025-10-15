@@ -32,8 +32,19 @@ body {
   align-items: center;
 }
 
+.macos .application-container {
+  width: 100%;
+  flex: 1;
+  position: relative;
+  background-color: red;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .macos .desktop {
-  height: 100%;
+  flex: 1;
   padding: 16px;
   align-self: stretch;
 

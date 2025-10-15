@@ -1,6 +1,6 @@
 @import url(https://fonts.googleapis.com/css?family=Roboto:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
 
-.macos > nav {
+.macos nav.dock {
   font-family: "Roboto", sans-serif;
 
   margin-bottom: 16px;
@@ -12,7 +12,7 @@
   border-radius: 32px;
 }
 
-.macos > nav > ul {
+.macos nav.dock > ul {
   display: flex;
   list-style-type: none;
   padding: 10px;
@@ -20,17 +20,17 @@
   gap: 8px;
 }
 
-.macos > nav a {
+.macos nav.dock a {
   cursor: pointer;
 }
 
-.macos > nav div.separator {
+.macos nav.dock div.separator {
   width: 1px;
   margin: 6px 0;
   background-color: rgba(255, 255, 255, 0.5);
 }
 
-.macos > nav li.active::after {
+.macos nav.dock li.active::after {
   content: "";
   width: 4px;
   height: 4px;
@@ -42,7 +42,7 @@
   transform: translate(-50%, 75%);
 }
 
-.macos > nav li {
+.macos nav.dock li {
   position: relative;
 
   .tooltip {
@@ -137,7 +137,7 @@
   }
 }
 
-.macos > nav img {
+.macos nav.dock img {
   width: 64px;
   height: 64px;
 }
