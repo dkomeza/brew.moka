@@ -36,11 +36,12 @@ body {
   width: 100%;
   flex: 1;
   position: relative;
-  background-color: red;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  overflow: hidden;
 }
 
 .macos .desktop {

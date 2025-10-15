@@ -1,4 +1,4 @@
-window.addEventListener("load", function () {
+window.addEventListener("DOMContentLoaded", function () {
   const clockElement = document.getElementById("footer-clock");
   const dateElement = clockElement.querySelector(".clock-date");
   const timeElement = clockElement.querySelector(".clock-time");
@@ -13,6 +13,6 @@ window.addEventListener("load", function () {
     if (dateElement) dateElement.textContent = date;
     if (timeElement) timeElement.textContent = time;
   }
-
-  this.setInterval(updateClock, 1000);
+  updateClock();
+  setInterval(updateClock, 1000);
 });
