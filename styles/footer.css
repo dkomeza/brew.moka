@@ -1,0 +1,71 @@
+@import url(https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+.macos footer {
+  font-family: "Inter", sans-serif;
+  width: 100%;
+}
+
+.footer-content {
+  padding: 8px 12px 6px 8px;
+  background-color: black;
+  display: flex;
+
+  list-style-type: none;
+  margin: 0;
+  color: rgb(220, 220, 220);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .footer-left,
+  .footer-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .icon-macos svg {
+    color: white;
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  li {
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .footer-name {
+    font-weight: 600;
+    color: white;
+  }
+
+  .footer-clock {
+    display: flex;
+    gap: 8px;
+  }
+
+  .footer-file,
+  .footer-edit,
+  .footer-view,
+  .footer-go,
+  .footer-window,
+  .footer-help {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .footer-content {
+    .footer-file,
+    .footer-edit,
+    .footer-view,
+    .footer-go,
+    .footer-window,
+    .footer-help {
+      display: block;
+    }
+  }
+}
