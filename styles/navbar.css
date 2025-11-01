@@ -10,9 +10,11 @@
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 32px;
+
+  z-index: 999;
 }
 
-.macos nav.dock > ul {
+.macos nav.dock>ul {
   display: flex;
   list-style-type: none;
   padding: 10px;
@@ -56,7 +58,8 @@
     opacity: 0;
 
     transition: opacity 0.2s ease, transform 0.2s ease;
-    transition-delay: 0s; /* default: no delay */
+    transition-delay: 0s;
+    /* default: no delay */
 
     backdrop-filter: blur(8px) brightness(0.8);
   }
@@ -71,16 +74,14 @@
 
   .tooltip-wrapper::after {
     content: "";
-    clip-path: polygon(
-      0 100%,
-      0 0,
-      100% 0,
-      100% 100%,
-      calc(50% + 4.5px) 100%,
-      calc(50% + 5.9px) calc(100% - 1px),
-      calc(50% - 6.1px) calc(100% - 1px),
-      calc(50% - 5.1px) 100%
-    );
+    clip-path: polygon(0 100%,
+        0 0,
+        100% 0,
+        100% 100%,
+        calc(50% + 4.5px) 100%,
+        calc(50% + 5.9px) calc(100% - 1px),
+        calc(50% - 6.1px) calc(100% - 1px),
+        calc(50% - 5.1px) 100%);
 
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -116,6 +117,7 @@
 
     clip-path: polygon(1px 0, calc(100% - 1px) 0, 50% calc(50% - 1px));
   }
+
   .tooltip .arrow::after {
     display: block;
     content: "";
@@ -126,18 +128,35 @@
     clip-path: polygon(0 0, 10% 0, 50% 40%, 90% 0, 100% 0, 50% 50%);
   }
 
-  a:hover + .tooltip {
+  a:hover+.tooltip {
     opacity: 1;
     transition-delay: 0s;
     transform: translate(-50%, -22px);
   }
 
-  a:not(:hover) + .tooltip {
-    transition-delay: 0.2s; /* slight delay before hiding */
+  a:not(:hover)+.tooltip {
+    transition-delay: 0.2s;
+    /* slight delay before hiding */
   }
 }
 
 .macos nav.dock img {
   width: 64px;
   height: 64px;
+}
+
+.macos nav.dock {
+
+  .separator,
+  .trash {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 600px) {
+
+  .separator,
+  .trash {
+    display: block;
+  }
 }

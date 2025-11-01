@@ -9,8 +9,7 @@
 }
 
 html {
-  background: black url("../public/background.webp") no-repeat center center
-    fixed;
+  background: black url("../public/background.webp") no-repeat center center fixed;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
@@ -32,7 +31,7 @@ body {
   align-items: center;
 }
 
-.macos .application-container {
+.macos .application-wrapper {
   width: 100%;
   flex: 1;
   position: relative;
@@ -44,16 +43,36 @@ body {
   overflow: hidden;
 }
 
+.macos .application-container {
+  z-index: 1;
+}
+
 .macos .desktop {
   flex: 1;
-  padding: 16px;
+  padding: 12px;
   align-self: stretch;
 
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(auto-fill, var(--grid-size));
-  grid-template-rows: repeat(auto-fill, var(--grid-size));
+  grid-template-columns: repeat(4, 1fr);
 
   justify-content: center;
-  align-content: center;
+  align-content: start;
+
+  z-index: 0;
+}
+
+.spacer {
+  aspect-ratio: 1 / 1;
+}
+
+@media screen and (min-width: 600px) {
+  .macos .desktop {
+    padding: 16px;
+
+    grid-template-columns: repeat(auto-fill, var(--grid-size));
+    grid-template-rows: repeat(auto-fill, var(--grid-size));
+
+    align-content: center;
+  }
 }

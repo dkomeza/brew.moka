@@ -3,7 +3,7 @@
   border-radius: 32px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  padding: 12px;
   gap: 2px;
 
   display: flex;
@@ -12,6 +12,10 @@
   justify-content: center;
 
   font-family: "Inter", sans-serif;
+
+  * {
+    user-select: none;
+  }
 
   span {
     text-transform: uppercase;
@@ -69,5 +73,11 @@
       transform: translate(-50%, -50%);
       z-index: -1;
     }
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .calendar {
+    padding: 16px;
   }
 }

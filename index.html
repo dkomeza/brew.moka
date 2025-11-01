@@ -1,121 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MacOS</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
-    <script src="./scripts/footerClock.js"></script>
-    <script src="./scripts/calendar.js"></script>
+    <title>SnapFit</title>
 
     <!-- Universal styles -->
-    <link rel="stylesheet" href="styles/reset.css" />
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/navbar.css" />
-    <link rel="stylesheet" href="styles/footer.css" />
-    <link rel="stylesheet" href="styles/home/calendar.css" />
-  </head>
-  <body class="macos">
-    <div class="application-container">
-      <main class="desktop">
-        <div id="calendar" class="calendar">
-          <span class="calendar-month"></span>
-          <div class="calendar-days"></div>
-        </div>
-      </main>
-      <nav class="dock">
-        <ul>
-          <li class="active">
-            <a aria-disabled="true" aria-describedby="tooltip-home" href="#">
-              <img src="public/icons/finder.png" alt="Home" />
-            </a>
-            <span role="tooltip" class="tooltip" id="tooltip-home">
-              <div class="tooltip-wrapper">
-                Home
-                <span class="arrow"></span>
-              </div>
-            </span>
-          </li>
-          <li>
-            <a aria-describedby="tooltip-safari" href="./pages/portfolio.html">
-              <img src="public/icons/safari.png" alt="Safari" />
-            </a>
-            <span role="tooltip" class="tooltip" id="tooltip-safari">
-              <div class="tooltip-wrapper">
-                Safari
-                <span class="arrow"></span>
-              </div>
-            </span>
-          </li>
-          <li>
-            <a aria-describedby="tooltip-mail" href="pages/contact.html">
-              <img src="public/icons/mail.png" alt="Mail" />
-            </a>
-            <span role="tooltip" class="tooltip" id="tooltip-mail">
-              <div class="tooltip-wrapper">
-                Mail
-                <span class="arrow"></span>
-              </div>
-            </span>
-          </li>
-          <li>
-            <a aria-describedby="tooltip-photos" href="pages/galery.html">
-              <img src="public/icons/photos.png" alt="Photos" />
-            </a>
-            <span role="tooltip" class="tooltip" id="tooltip-photos">
-              <div class="tooltip-wrapper">
-                Photos
-                <span class="arrow"></span>
-              </div>
-            </span>
-          </li>
-          <div class="separator"></div>
-          <li>
-            <a aria-disabled="true" aria-describedby="tooltip-trash" href="#">
-              <img src="public/icons/bin.png" alt="Trash" />
-            </a>
-            <span role="tooltip" class="tooltip" id="tooltip-trash">
-              <div class="tooltip-wrapper">
-                Trash
-                <span class="arrow"></span>
-              </div>
-            </span>
-          </li>
+    <link rel="stylesheet" href="./styles/reset.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        .material-symbols-rounded {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        .icon-fat {
+            font-variation-settings: 'wght' 700;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="header">
+        <ul class="container">
+            <div class="left">
+                <li class="logo">
+                    <a href="/">SnapFit</a>
+                </li>
+                <li class="">
+                    <a href="/">Demo</a>
+                </li>
+                <li>
+                    <a href="">Features</a>
+                </li>
+                <li>
+                    <a href="">Gallery</a>
+                </li>
+                <li>
+                    <a href="/">Pricing</a>
+                </li>
+            </div>
+            <div class="right">
+                <li class="contact">
+                    <a href="/">Contact</a>
+                </li>
+
+                <li class="download">
+                    <a href="/">Download for Mac</a>
+                </li>
+            </div>
         </ul>
-      </nav>
-    </div>
-    <footer>
-      <ul class="footer-content">
-        <div class="footer-left">
-          <li class="icon-macos">
-            <svg
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 640 640"
-              width="1em"
-              height="1em"
-            >
-              <path
-                d="M447.1 332.7C446.9 296 463.5 268.3 497.1 247.9C478.3 221 449.9 206.2 412.4 203.3C376.9 200.5 338.1 224 323.9 224C308.9 224 274.5 204.3 247.5 204.3C191.7 205.2 132.4 248.8 132.4 337.5C132.4 363.7 137.2 390.8 146.8 418.7C159.6 455.4 205.8 545.4 254 543.9C279.2 543.3 297 526 329.8 526C361.6 526 378.1 543.9 406.2 543.9C454.8 543.2 496.6 461.4 508.8 424.6C443.6 393.9 447.1 334.6 447.1 332.7zM390.5 168.5C417.8 136.1 415.3 106.6 414.5 96C390.4 97.4 362.5 112.4 346.6 130.9C329.1 150.7 318.8 175.2 321 202.8C347.1 204.8 370.9 191.4 390.5 168.5z"
-              />
-            </svg>
-          </li>
-          <li class="footer-name">Dawid Komęza</li>
-          <li class="footer-file">File</li>
-          <li class="footer-edit">Edit</li>
-          <li class="footer-view">View</li>
-          <li class="footer-go">Go</li>
-          <li class="footer-window">Window</li>
-          <li class="footer-help">Help</li>
+    </nav>
+    <main>
+        <div class="hero">
+            <div class="hero-wrapper container">
+                <div class="hero-content">
+                    <h1>SnapFit</h1>
+                    <h2>Take Control of Your Mac’s Windows</h2>
+                    <p>Snap, resize, and organize your windows effortlessly boost productivity without breaking your
+                        flow.
+                    </p>
+                    <div class="link-container">
+                        <a href="">
+                            Learn How It Works
+                        </a>
+                        <a href="./pages/safari.html" class="demo">
+                            Try the demo
+                        </a>
+                        <a href="" class="download">
+                            Download Now
+                        </a>
+                    </div>
+                    <div class="social-proof">
+                        <div class="rating">
+                            <div class="stars" aria-hidden="true">
+                                <span>★</span><span>★</span><span>★</span><span>★</span +><span class="dim">★</span>
+                            </div>
+                            <span class="rating-text">4.8/5 from 3,200+ users</span>
+                        </div>
+                        <div class="brand-logos" aria-label="Trusted by teams at">
+                            <span class="logo">ACME</span>
+                            <span class="logo">NOVA</span>
+                            <span class="logo">ORBIT</span>
+                            <span class="logo">LAMBDA</span>
+                            <span class="logo">PIXEL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="tilt" id="tilt">
+                        <canvas id="particleCanvas" class="particle-layer" aria-hidden="true"></canvas>
+                        <img src="./public/hero.png" alt="" />
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="footer-right">
-          <li class="footer-clock" id="footer-clock">
-            <span class="clock-date"></span>
-            <span class="clock-time"></span>
-          </li>
+        <div>
+            aksjflksadjflkjasdlkfjasdlkjfaskldjflkasdjfklsadjfjaskldjjjjjjjjjjjflkajflkasdjflksjadlkfjsadlfjlaksdjflkasdjflsdalfjlsdkajflkj
         </div>
-      </ul>
-    </footer>
-  </body>
+
+    </main>
+
+    <script>
+        document.addEventListener("mousemove", (e) => {
+            const hero = document.querySelector("main");
+            const rect = hero.getBoundingClientRect();
+
+            // normalized mouse position (0 to 1)
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+            // translate both gradient layers
+            hero.style.setProperty("--x", x * 50 + "px");
+            hero.style.setProperty("--y", y * 50 + "px");
+        });
+    </script>
+
+
+    <script>
+        const tilt = document.getElementById('tilt');
+        const maxRotate = 10; // degrees
+
+        let isHovering = false;
+        let transitionTimeout;
+
+        tilt.addEventListener('mouseenter', () => {
+            isHovering = true;
+            tilt.classList.add('lift');
+            // smooth entry
+            tilt.style.transition = 'transform 0.2s ease';
+            tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
+
+            transitionTimeout = setTimeout(() => {
+                tilt.style.transition = "none";
+                transitionTimeout = null
+            }, 400)
+        });
+
+        tilt.addEventListener('mousemove', (e) => {
+            if (!isHovering) return;
+
+            const rect = tilt.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -maxRotate;
+            const rotateY = ((x - centerX) / centerX) * maxRotate;
+
+            // instantly follow the cursor
+            // tilt.style.transition = 'none';
+            tilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        });
+
+        tilt.addEventListener('mouseleave', () => {
+            isHovering = false;
+            tilt.classList.remove('lift');
+            // smooth return
+            tilt.style.transition = 'transform 0.2s ease';
+            tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    </script>
+    <script>
+        // Particle glow behind the screenshot (runs inside #tilt)
+        (function () {
+            const canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', {alpha: true});
+            const tilt = document.getElementById('tilt');
+            const prefersReduce = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            let particles = [];
+            let w = 0;
+            let h = 0;
+            let rafId = null;
+
+            function rand(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            function resize() {
+                // Use the canvas CSS size for drawing size
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = Math.max(1, Math.floor(rect.width));
+                h = Math.max(1, Math.floor(rect.height));
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                spawn();
+            }
+
+            function spawn() {
+                const count = Math.min(60, Math.floor((w * h) / 22000));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: rand(0, w),
+                        y: rand(0, h),
+                        vx: rand(-0.25, 0.25),
+                        vy: rand(-0.25, 0.25),
+                        r: rand(1.2, 2.6),
+                        hue: rand(200, 250), // blue-violet range
+                        alpha: rand(0.15, 0.35),
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.globalCompositeOperation = 'lighter';
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // wrap around edges for continuous flow
+                    if (p.x < -10) p.x = w + 10;
+                    if (p.x > w + 10) p.x = -10;
+                    if (p.y < -10) p.y = h + 10;
+                    if (p.y > h + 10) p.y = -10;
+
+                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+                    g.addColorStop(0, `hsla(${p.hue}, 85%, 70%, ${p.alpha + 0.2})`);
+                    g.addColorStop(1, `hsla(${p.hue}, 90%, 55%, 0)`);
+
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.globalCompositeOperation = 'source-over';
+                rafId = requestAnimationFrame(draw);
+            }
+
+            function onVisibility() {
+                if (document.hidden || prefersReduce) {
+                    cancelAnimationFrame(rafId);
+                } else {
+                    draw();
+                }
+            }
+
+            new ResizeObserver(resize).observe(tilt);
+            document.addEventListener('visibilitychange', onVisibility);
+
+            resize();
+            if (!prefersReduce) draw();
+        })();
+    </script>
+</body>
+
 </html>
