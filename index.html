@@ -24,38 +24,43 @@
             font-variation-settings: 'wght' 700;
         }
     </style>
+
+    <script src="./scripts/home.js"></script>
 </head>
 
 <body>
     <nav class="header">
-        <ul class="container">
-            <div class="left">
-                <li class="logo">
-                    <a href="/">SnapFit</a>
-                </li>
-                <li class="">
-                    <a href="/">Demo</a>
-                </li>
-                <li>
-                    <a href="">Features</a>
-                </li>
-                <li>
-                    <a href="">Gallery</a>
-                </li>
-                <li>
-                    <a href="/">Pricing</a>
-                </li>
-            </div>
-            <div class="right">
-                <li class="contact">
-                    <a href="/">Contact</a>
-                </li>
+        <div class="header-container">
+            <ul class="container">
+                <div class="left">
+                    <li class="logo">
+                        <a href="/">SnapFit</a>
+                    </li>
+                    <li class="">
+                        <a href="/">Demo</a>
+                    </li>
+                    <li>
+                        <a href="">Features</a>
+                    </li>
+                    <li>
+                        <a href="">Gallery</a>
+                    </li>
+                    <li>
+                        <a href="/">Pricing</a>
+                    </li>
+                </div>
+                <div class="right">
+                    <li class="contact">
+                        <a href="/">Contact</a>
+                    </li>
 
-                <li class="download">
-                    <a href="/">Download for Mac</a>
-                </li>
-            </div>
-        </ul>
+                    <li class="download">
+                        <a href="/">Download for Mac</a>
+                    </li>
+                </div>
+            </ul>
+        </div>
+        <div class="glass-effect"></div>
     </nav>
     <main>
         <div class="hero">
@@ -67,7 +72,7 @@
                         flow.
                     </p>
                     <div class="link-container">
-                        <a href="">
+                        <a href="#section-features">
                             Learn How It Works
                         </a>
                         <a href="./pages/safari.html" class="demo">
@@ -101,164 +106,67 @@
                 </div>
             </div>
         </div>
-        <div>
-            aksjflksadjflkjasdlkfjasdlkjfaskldjflkasdjfklsadjfjaskldjjjjjjjjjjjflkajflkasdjflksjadlkfjsadlfjlaksdjflkasdjflsdalfjlsdkajflkj
-        </div>
-
     </main>
+    <section class="container features" id="section-features">
+        <h2>
+            Work faster with smarter windows
+        </h2>
+        <p>
+            SnapFit keeps your desktop organized so you can stay in flow.
+        </p>
+        <div class="cards">
+            <div class="card">
+                <h4>Snap anywhere</h4>
+                <p>Drag to edges or zones to place windows precisely without pixel hunting.</p>
+                <span class="material-symbols-rounded">
+                    drag_indicator
+                </span>
+            </div>
 
-    <script>
-        document.addEventListener("mousemove", (e) => {
-            const hero = document.querySelector("main");
-            const rect = hero.getBoundingClientRect();
+            <div class="card">
+                <h4>Custom grids</h4>
+                <p>Build reusable grids for your favorite setups and apply them in one click.</p>
+                <span class="material-symbols-rounded">
+                    view_quilt
+                </span>
+            </div>
 
-            // normalized mouse position (0 to 1)
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            <div class="card">
+                <h4>Keyboard shortcuts</h4>
+                <p>Memorably mapped combos to move, resize, and arrange instantly.</p>
+                <span class="material-symbols-rounded">
+                    switch_access_shortcut
+                </span>
+            </div>
 
-            // translate both gradient layers
-            hero.style.setProperty("--x", x * 50 + "px");
-            hero.style.setProperty("--y", y * 50 + "px");
-        });
-    </script>
+            <div class="card">
+                <h4>Rules and automation</h4>
+                <p>Auto-place apps when they launch, when a display connects, or when you switch Spaces.</p>
+                <span class="material-symbols-rounded">
+                    rule
+                </span>
+            </div>
 
+            <div class="card">
+                <h4>Multi-monitor + Spaces</h4>
+                <p>Save layouts per display and per macOS Space; SnapFit remembers.</p>
+                <span class="material-symbols-rounded">
+                    desktop_windows
+                </span>
+            </div>
 
-    <script>
-        const tilt = document.getElementById('tilt');
-        const maxRotate = 10; // degrees
-
-        let isHovering = false;
-        let transitionTimeout;
-
-        tilt.addEventListener('mouseenter', () => {
-            isHovering = true;
-            tilt.classList.add('lift');
-            // smooth entry
-            tilt.style.transition = 'transform 0.2s ease';
-            tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
-
-            transitionTimeout = setTimeout(() => {
-                tilt.style.transition = "none";
-                transitionTimeout = null
-            }, 400)
-        });
-
-        tilt.addEventListener('mousemove', (e) => {
-            if (!isHovering) return;
-
-            const rect = tilt.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = ((y - centerY) / centerY) * -maxRotate;
-            const rotateY = ((x - centerX) / centerX) * maxRotate;
-
-            // instantly follow the cursor
-            // tilt.style.transition = 'none';
-            tilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-        });
-
-        tilt.addEventListener('mouseleave', () => {
-            isHovering = false;
-            tilt.classList.remove('lift');
-            // smooth return
-            tilt.style.transition = 'transform 0.2s ease';
-            tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-        });
-    </script>
-    <script>
-        // Particle glow behind the screenshot (runs inside #tilt)
-        (function () {
-            const canvas = document.getElementById('particleCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d', {alpha: true});
-            const tilt = document.getElementById('tilt');
-            const prefersReduce = window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches;
-
-            let particles = [];
-            let w = 0;
-            let h = 0;
-            let rafId = null;
-
-            function rand(min, max) {
-                return Math.random() * (max - min) + min;
-            }
-
-            function resize() {
-                // Use the canvas CSS size for drawing size
-                const rect = canvas.getBoundingClientRect();
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                w = Math.max(1, Math.floor(rect.width));
-                h = Math.max(1, Math.floor(rect.height));
-                canvas.width = Math.floor(w * dpr);
-                canvas.height = Math.floor(h * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                spawn();
-            }
-
-            function spawn() {
-                const count = Math.min(60, Math.floor((w * h) / 22000));
-                particles = [];
-                for (let i = 0; i < count; i++) {
-                    particles.push({
-                        x: rand(0, w),
-                        y: rand(0, h),
-                        vx: rand(-0.25, 0.25),
-                        vy: rand(-0.25, 0.25),
-                        r: rand(1.2, 2.6),
-                        hue: rand(200, 250), // blue-violet range
-                        alpha: rand(0.15, 0.35),
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.globalCompositeOperation = 'lighter';
-
-                for (const p of particles) {
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    // wrap around edges for continuous flow
-                    if (p.x < -10) p.x = w + 10;
-                    if (p.x > w + 10) p.x = -10;
-                    if (p.y < -10) p.y = h + 10;
-                    if (p.y > h + 10) p.y = -10;
-
-                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-                    g.addColorStop(0, `hsla(${p.hue}, 85%, 70%, ${p.alpha + 0.2})`);
-                    g.addColorStop(1, `hsla(${p.hue}, 90%, 55%, 0)`);
-
-                    ctx.fillStyle = g;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                ctx.globalCompositeOperation = 'source-over';
-                rafId = requestAnimationFrame(draw);
-            }
-
-            function onVisibility() {
-                if (document.hidden || prefersReduce) {
-                    cancelAnimationFrame(rafId);
-                } else {
-                    draw();
-                }
-            }
-
-            new ResizeObserver(resize).observe(tilt);
-            document.addEventListener('visibilitychange', onVisibility);
-
-            resize();
-            if (!prefersReduce) draw();
-        })();
-    </script>
+            <div class="card">
+                <h4>Profiles</h4>
+                <p>One key to swap between Coding, Design, Meeting, or Focus profiles.</p>
+                <span class="material-symbols-rounded">
+                    account_tree
+                </span>
+            </div>
+        </div>
+        <p class="footer">
+            Fully local. No sign‑up. Works offline.
+        </p>
+    </section>
 </body>
 
 </html>

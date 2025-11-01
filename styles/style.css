@@ -10,6 +10,8 @@ body {
 
     color: ghostwhite;
     overflow-x: hidden;
+    scroll-behavior: smooth;
+
 }
 
 html {
@@ -54,10 +56,21 @@ nav.header {
     right: 0;
     z-index: 999;
 
-    background-color: rgba(7, 7, 7, 0.4);
-    backdrop-filter: blur(24px);
+    .header-container {
+        background-color: rgba(7, 7, 7, 0.4);
+        backdrop-filter: blur(24px);
 
-    padding: 1rem 2rem;
+        padding: 1rem 2rem;
+
+    }
+
+    .glass-effect {
+        width: 100%;
+        height: 2px;
+        
+        background-color: rgba(7, 7, 7, 0.4);
+        backdrop-filter: blur(24px) brightness(200%);
+    }
 
     ul {
         display: flex;
@@ -325,6 +338,47 @@ main::after {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+section {
+    margin: 0 auto;
+}
+
+section.features {
+    h2 {
+        margin: 0;
+        padding: 0;
+        font-size: 2rem;
+    }
+
+    .cards {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+
+        .card {
+            background-color: rgb(16, 16, 16);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+
+            h4 {
+                font-size: 1.5rem;
+                font-weight: 500;
+            }
+
+            p {
+                font-weight: 300;
+            }
+        }
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 2rem;
+        font-weight: 300;
+        color: lightgray;
     }
 }
 
