@@ -144,6 +144,55 @@ function particles() {
     if (!prefersReduce) draw();
 };
 
+function fadeUp() {
+    document.documentElement.classList.add('js');
+
+    const reduce =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    const revealSingle = (el, index = 0, baseDelay = 100) => {
+        // Allow per-element override via --reveal-delay
+        if (!el.style.getPropertyValue('--reveal-delay')) {
+            el.style.setProperty('--reveal-delay', `${index * baseDelay}ms`);
+        }
+        el.classList.add('is-visible');
+    };
+
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            console.log("Visible")
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                const target = entry.target;
+
+                if (target.hasAttribute('data-reveal-group')) {
+                    const items = target.querySelectorAll('[data-reveal-item]');
+                    items.forEach((item, i) => revealSingle(item, i));
+                } else {
+                    revealSingle(target);
+                }
+
+                // Reveal once
+                obs.unobserve(target);
+            });
+        },
+        {
+            root: null,
+            // Trigger slightly before fully in view
+            rootMargin: '0px 0px 0px 0px',
+            threshold: 0.3,
+        }
+    );
+
+    // Observe groups and standalone reveal elements
+    document
+        .querySelectorAll('[data-reveal-group], [data-reveal]')
+        .forEach((el) => observer.observe(el));
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     // Moving dots behind the hero section
@@ -163,6 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupHeroScreenshot();
     particles();
     handleIframe();
+    fadeUp();
 })
 
 
