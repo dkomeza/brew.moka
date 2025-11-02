@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SnapFit</title>
+    <title>Moka</title>
 
     <!-- Universal styles -->
     <link rel="stylesheet" href="./styles/reset.css" />
@@ -24,6 +24,7 @@
             font-variation-settings: 'wght' 700;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <script src="./scripts/home.js"></script>
 </head>
@@ -34,9 +35,9 @@
             <ul class="container">
                 <div class="left">
                     <li class="logo">
-                        <a href="/">SnapFit</a>
+                        <a href="/">Moka</a>
                     </li>
-                    <li class="">
+                    <li class="demo">
                         <a href="/">Demo</a>
                     </li>
                     <li>
@@ -66,13 +67,13 @@
         <div class="hero">
             <div class="hero-wrapper container">
                 <div class="hero-content">
-                    <h1>SnapFit</h1>
+                    <h1>Moka</h1>
                     <h2>Take Control of Your Mac’s Windows</h2>
                     <p>Snap, resize, and organize your windows effortlessly boost productivity without breaking your
                         flow.
                     </p>
                     <div class="link-container">
-                        <a href="#section-features">
+                        <a href="#features">
                             Learn How It Works
                         </a>
                         <a href="./pages/safari.html" class="demo">
@@ -107,65 +108,234 @@
             </div>
         </div>
     </main>
-    <section class="container features" id="section-features">
-        <h2>
-            Work faster with smarter windows
-        </h2>
-        <p>
-            SnapFit keeps your desktop organized so you can stay in flow.
-        </p>
-        <div class="cards">
-            <div class="card">
-                <h4>Snap anywhere</h4>
-                <p>Drag to edges or zones to place windows precisely without pixel hunting.</p>
-                <span class="material-symbols-rounded">
-                    drag_indicator
+    <section id="features" class="sf-features relative isolate py-24">
+        <div class="container mx-auto px-6">
+            <p class="text-[#7fa1ff] uppercase tracking-[0.12em] text-xs md:text-sm mb-2">
+                Features
+            </p>
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-1">
+                Work faster with smarter windows
+            </h2>
+            <p class="text-white/70 font-light mt-2">
+                SnapFit keeps your desktop organized so you can stay in flow.
+            </p>
+
+
+            <div class="sf-grid grid gap-4 md:gap-5 md:grid-cols-3 mt-6">
+                <!-- Snap anywhere -->
+                <article class="sf-card">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">drag_indicator</span>
+                        <h3>Snap anywhere</h3>
+                    </div>
+                    <p>
+                        Drag to edges or zones to place windows precisely without pixel
+                        hunting.
+                    </p>
+                    <a class="sf-cta" href="#gallery">See example</a>
+                </article>
+
+                <!-- Custom grids -->
+                <article class="sf-card">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">view_quilt</span>
+                        <h3>Custom grids</h3>
+                    </div>
+                    <p>Save your favorite layouts and apply them in one click.</p>
+                    <div class="sf-chips">
+                        <span class="sf-chip">2‑col</span>
+                        <span class="sf-chip">3‑col</span>
+                        <span class="sf-chip">Golden ratio</span>
+                    </div>
+                    <a class="sf-cta" href="#presets">Browse presets</a>
+                </article>
+
+                <!-- Keyboard shortcuts (hero) -->
+                <article class="sf-card sf-card-hero md:row-span-2">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">switch_access_shortcut</span>
+                        <h3>Keyboard shortcuts</h3>
+                    </div>
+                    <p>
+                        Arrange your whole desktop with a single combo. Every action is
+                        remappable.
+                    </p>
+                    <a class="sf-cta" href="#shortcuts">View cheat sheet</a>
+                </article>
+
+                <!-- Rules and automation -->
+                <article class="sf-card">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">rule</span>
+                        <h3>Rules and automation</h3>
+                        <span class="sf-chip sf-chip-pro">Pro</span>
+                    </div>
+                    <p>
+                        Auto‑place apps when they launch, when a display connects, or when you
+                        switch Spaces.
+                    </p>
+                    <a class="sf-cta" href="#how">See rule examples</a>
+                </article>
+
+                <!-- Multi‑monitor + Spaces -->
+                <article class="sf-card">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">desktop_windows</span>
+                        <h3>Multi‑monitor + Spaces</h3>
+                        <span class="sf-chip sf-chip-pro">Pro</span>
+                    </div>
+                    <p>
+                        Save layouts per display and per Space. SnapFit remembers when you
+                        reconnect.
+                    </p>
+                    <a class="sf-cta" href="#features">Learn more</a>
+                </article>
+
+                <!-- Wide: Profiles -->
+                <article class="sf-card sf-card-wide md:col-span-2">
+                    <div class="sf-card-head">
+                        <span class="material-symbols-rounded sf-icon">account_tree</span>
+                        <h3>Profiles</h3>
+                    </div>
+                    <p>
+                        One key to swap between Coding, Design, Meeting, or Focus profiles.
+                    </p>
+                    <a class="sf-cta" href="#features">Create profiles</a>
+                </article>
+                <div>
+                    <ul class="sf-stats grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                        <li class="sf-stat">
+                            <span class="block text-lg font-medium">60+</span>
+                            <span class="text-white/65 text-xs">actions & shortcuts</span>
+                        </li>
+                        <li class="rounded-lg bg-white/5 border border-white/10 p-4">
+                            <span class="block text-lg font-medium">12+</span>
+                            <span class="text-white/65 text-xs">one‑click layouts</span>
+                        </li>
+                        <li class="rounded-lg bg-white/5 border border-white/10 p-4">
+                            <span class="block text-lg font-medium">&lt;1%</span>
+                            <span class="text-white/65 text-xs">idle CPU</span>
+                        </li>
+                        <li class="rounded-lg bg-white/5 border border-white/10 p-4">
+                            <span class="block text-lg font-medium">&lt;35MB</span>
+                            <span class="text-white/65 text-xs">idle RAM</span>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sf-badges mt-6">
+                <span class="sf-badge">
+                    <span class="material-symbols-rounded text-base">shield_lock</span>
+                    Local
+                </span>
+                <span class="sf-badge">
+                    <span class="material-symbols-rounded text-base">cloud_off</span>
+                    Offline
+                </span>
+                <span class="sf-badge">
+                    <span class="material-symbols-rounded text-base">verified</span>
+                    Notarized
                 </span>
             </div>
 
-            <div class="card">
-                <h4>Custom grids</h4>
-                <p>Build reusable grids for your favorite setups and apply them in one click.</p>
-                <span class="material-symbols-rounded">
-                    view_quilt
-                </span>
-            </div>
-
-            <div class="card">
-                <h4>Keyboard shortcuts</h4>
-                <p>Memorably mapped combos to move, resize, and arrange instantly.</p>
-                <span class="material-symbols-rounded">
-                    switch_access_shortcut
-                </span>
-            </div>
-
-            <div class="card">
-                <h4>Rules and automation</h4>
-                <p>Auto-place apps when they launch, when a display connects, or when you switch Spaces.</p>
-                <span class="material-symbols-rounded">
-                    rule
-                </span>
-            </div>
-
-            <div class="card">
-                <h4>Multi-monitor + Spaces</h4>
-                <p>Save layouts per display and per macOS Space; SnapFit remembers.</p>
-                <span class="material-symbols-rounded">
-                    desktop_windows
-                </span>
-            </div>
-
-            <div class="card">
-                <h4>Profiles</h4>
-                <p>One key to swap between Coding, Design, Meeting, or Focus profiles.</p>
-                <span class="material-symbols-rounded">
-                    account_tree
-                </span>
+            <div class="sf-links mt-3 flex items-center justify-end gap-4">
+                <a href="#faq" class="text-indigo-200 hover:underline text-sm">Compare to Stage Manager</a>
+                <a href="#features" class="text-indigo-200 hover:underline text-sm">Explore all features</a>
             </div>
         </div>
-        <p class="footer">
-            Fully local. No sign‑up. Works offline.
-        </p>
+    </section>
+    <section id="presets" class="sf-presets relative py-24">
+        <div class="container mx-auto px-6">
+            <div class="presets-header">
+                <p class="text-[#7fa1ff] uppercase tracking-[0.12em] text-xs md:text-sm mb-2">
+                    Presets
+                </p>
+
+                <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-1">
+                    One‑click layouts
+                </h2>
+                <p class="text-white/70 font-light mb-6">
+                    Start with a preset, then make it yours.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mt-6">
+                <!-- Two Column -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-two-col">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                    </div>
+                    <h3 class="preset-title">Two Column</h3>
+                    <p class="preset-desc">Balanced 50/50 split.</p>
+                </article>
+
+                <!-- Three Column -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-three-col">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+                    <h3 class="preset-title">Three Column</h3>
+                    <p class="preset-desc">Editor center, helpers on the sides.</p>
+                </article>
+
+                <!-- Golden Ratio -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-golden">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                    </div>
+                    <h3 class="preset-title">Golden Ratio</h3>
+                    <p class="preset-desc">
+                        Large focus pane with a slimmer sidebar.
+                    </p>
+                </article>
+
+                <!-- Focus Left -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-focus-left">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+                    <h3 class="preset-title">Focus Left</h3>
+                    <p class="preset-desc">Primary app left, two stacked panes right.</p>
+                </article>
+
+                <!-- Focus Right -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-focus-right">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+                    <h3 class="preset-title">Focus Right</h3>
+                    <p class="preset-desc">Mirror of Focus Left.</p>
+                </article>
+
+                <!-- Center Stage -->
+                <article class="preset-card">
+                    <div class="preset-diagram diag-center-stage">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+                    <h3 class="preset-title">Center Stage</h3>
+                    <p class="preset-desc">
+                        Wide centered app, margins for reference windows.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="text-center text-sm text-white/70 mt-6">
+                Save your own presets, export and share with a link.
+            </p>
+        </div>
     </section>
 </body>
 
