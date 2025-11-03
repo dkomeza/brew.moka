@@ -1,0 +1,358 @@
+main.sf-pricing {
+    width: 100%;
+    min-height: 100%;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 5rem;
+
+    .container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        padding: 0 2rem;
+    }
+
+    .particle-layer {
+        position: absolute;
+        /* a subtle glow margin */
+        z-index: 0;
+        pointer-events: none;
+
+        inset: -96px;
+        width: calc(100% + 192px);
+        height: calc(100% + 192px);
+    }
+
+    .plans {
+        display: grid;
+
+        grid-template-columns: 1fr;
+        grid-auto-rows: 1fr;
+        gap: 2rem;
+        z-index: 1;
+
+        .plan-card {
+            background: #121213;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                border-color: rgba(127, 82, 255, 0.35);
+                box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55),
+                    0 0 0 1px rgba(127, 82, 255, 0.12) inset;
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 0.75rem;
+                padding: 4px 8px;
+                border-radius: 10px;
+                border: 1px solid var(--border-strong);
+                background: rgba(255, 255, 255, 0.04);
+
+                .material-symbols-rounded {
+                    font-size: 16px;
+                }
+            }
+
+            .badge-lifetime {
+                color: #ffd166;
+                border-color: rgba(255, 209, 102, 0.35);
+                background: rgba(255, 209, 102, 0.08);
+            }
+
+            .badge-popular {
+                color: #b9c6ff;
+                border-color: rgba(127, 82, 255, 0.35);
+                background: rgba(127, 82, 255, 0.12);
+            }
+
+            .plan-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                .title {
+                    font-size: 1.25rem;
+                    font-weight: 600;
+                }
+            }
+
+            .subtitle {
+                margin: -6px 0 0 0;
+                color: var(--text-dim);
+                font-weight: 300;
+                font-size: 0.95rem;
+            }
+
+            .price {
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
+
+                .amount {
+                    font-size: 1.75rem;
+                    font-weight: 600;
+                }
+
+                .unit {
+                    color: var(--text-dim);
+                    font-size: 0.95rem;
+                }
+            }
+
+            .cta {
+                display: flex;
+
+                a {
+                    display: block;
+                    padding: 8px 16px;
+                    border-radius: 6px;
+
+                    &.primary {
+                        background-color: ghostwhite;
+                        color: black;
+                    }
+                }
+            }
+
+
+            .mini-points {
+                margin-top: 6px;
+                display: grid;
+                gap: 6px;
+
+                li {
+                    list-style: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    color: var(--text-dim);
+                    font-size: 0.95rem;
+
+                    .material-symbols-rounded {
+                        font-size: 18px;
+                        color: var(--ok);
+                    }
+                }
+            }
+        }
+
+        .plan-pro {
+            border-color: rgba(127, 82, 255, 0.3);
+            background: linear-gradient(180deg,
+                    rgba(127, 82, 255, 0.08),
+                    rgba(59, 103, 206, 0.05)),
+                #121213;
+        }
+
+    }
+
+    .scroll-hint {
+        position: absolute;
+        bottom: 24px;
+        transform: translateY(0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.7);
+        opacity: 0.85;
+        user-select: none;
+        cursor: default;
+        transition: opacity 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        span {
+            font-size: 34px;
+            line-height: 1;
+            animation: scroll-bounce 2s ease-in-out infinite;
+        }
+
+        /* Slight stagger for the second arrow for a cascading motion */
+        span:last-child {
+            animation-delay: 0.1s;
+            opacity: 0.9;
+            margin-top: -16px;
+        }
+    }
+}
+
+.bg-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    filter: saturate(120%) contrast(110%);
+
+    .blob {
+        position: absolute;
+        width: var(--size, 30rem);
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        opacity: var(--o, 0.65);
+        filter: blur(var(--blur, 90px));
+        background: radial-gradient(circle at 50% 50%,
+                hsla(var(--h, 240), 90%, 60%, 0.8),
+                transparent 65%);
+        mix-blend-mode: screen;
+        animation: blob-drift var(--dur, 16s) ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    /* Individual blob placement (use top/left) */
+    .b1 {
+        --h: 260;
+        --size: 30vw;
+        top: -8rem;
+        left: -6rem;
+        --s: 1.05;
+        --o: 0.75;
+        --dx: 46px;
+        --dy: -22px;
+        --dur: 18s;
+    }
+
+    .b2 {
+        --h: 215;
+        --size: 26vw;
+        top: -10rem;
+        left: 55%;
+        --s: .95;
+        --o: .65;
+        --dx: -36px;
+        --dy: 18px;
+        --dur: 16s;
+    }
+
+    .b3 {
+        --h: 235;
+        --size: 40vw;
+        top: 55%;
+        left: 0%;
+        --s: .9;
+        --o: .6;
+        --dx: 28px;
+        --dy: 22px;
+        --dur: 17s;
+    }
+
+    .b4 {
+        --h: 280;
+        --size: 25vw;
+        top: 65%;
+        left: 82%;
+        --s: 1.1;
+        --o: .6;
+        --dx: -24px;
+        --dy: -26px;
+        --dur: 20s;
+    }
+
+    .b5 {
+        --h: 200;
+        --size: 38vw;
+        top: 36%;
+        left: 38%;
+        --s: .8;
+        --o: .55;
+        --dx: 22px;
+        --dy: -18px;
+        --dur: 15s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .blob {
+            animation: none;
+        }
+    }
+}
+
+@keyframes blob-drift {
+    0% {
+        transform: translate(0, 0) scale(var(--s));
+    }
+
+    100% {
+        transform: translate(var(--dx, 30px), var(--dy, -20px)) scale(calc(var(--s) * 1.08));
+    }
+}
+
+
+
+/* Bouncing motion */
+@keyframes scroll-bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(6px);
+    }
+
+    60% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@media screen and (min-width: 640px) {
+    main.sf-pricing {
+        .plans {
+            grid-template-columns: repeat(2, 1fr);
+
+            &> :last-child {
+                grid-column: span 2;
+                justify-self: center;
+                max-width: calc((100% - 2rem) / 2);
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    main.sf-pricing {
+        margin-top: 0;
+
+        .plans {
+            grid-template-columns: repeat(3, 1fr);
+
+            &> :last-child {
+                grid-column: 3;
+                justify-self: unset;
+                max-width: unset;
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1280px) {
+    main.sf-pricing {
+        .plans {
+            max-width: 80vw;
+        }
+    }
+}

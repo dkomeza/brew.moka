@@ -8,7 +8,6 @@ function setupHeroScreenshot() {
     tilt.addEventListener('mouseenter', () => {
         isHovering = true;
         tilt.classList.add('lift');
-        // smooth entry
         tilt.style.transition = 'transform 0.2s ease';
         tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1.03)';
 
@@ -30,15 +29,12 @@ function setupHeroScreenshot() {
         const rotateX = ((y - centerY) / centerY) * -maxRotate;
         const rotateY = ((x - centerX) / centerX) * maxRotate;
 
-        // instantly follow the cursor
-        // tilt.style.transition = 'none';
         tilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
     });
 
     tilt.addEventListener('mouseleave', () => {
         isHovering = false;
         tilt.classList.remove('lift');
-        // smooth return
         tilt.style.transition = 'transform 0.2s ease';
         tilt.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
     });
@@ -207,16 +203,13 @@ function fadeUp() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Moving dots behind the hero section
     document.addEventListener("mousemove", (e) => {
         const hero = document.querySelector("main");
         const rect = hero.getBoundingClientRect();
 
-        // normalized mouse position (0 to 1)
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-        // translate both gradient layers
         hero.style.setProperty("--x", x * 50 + "px");
         hero.style.setProperty("--y", y * 50 + "px");
     });

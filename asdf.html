@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>SnapFit — Pricing</title>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+
+    <!-- Your global CSS + Tailwind should already be included on the site -->
+    <style>
+      /* Pricing page — dark theme, Tailwind for layout + custom look with nesting */
+      :root {
+        --card-bg: #131313;
+        --text-dim: rgba(255, 255, 255, 0.7);
+        --text-soft: rgba(255, 255, 255, 0.85);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.12);
+        --accent-1: #3b67ce;
+        --accent-2: #7f52ff;
+        --ok: #7bd88f;
+      }
+
+      .sf-pricing {
+        position: relative;
+        padding: 96px 0 64px;
+        isolation: isolate;
+
+        /* Soft background blobs */
+        &::before,
+        &::after {
+          content: "";
+          position: absolute;
+          width: 800px;
+          height: 800px;
+          border-radius: 50%;
+          filter: blur(110px);
+          opacity: 0.15;
+          pointer-events: none;
+          z-index: -1;
+        }
+
+        &::before {
+          top: -140px;
+          left: -280px;
+          background: radial-gradient(
+            circle at center,
+            rgba(127, 82, 255, 1),
+            transparent 70%
+          );
+        }
+
+        &::after {
+          bottom: -540px;
+          right: -120px;
+          background: radial-gradient(
+            circle at center,
+            rgba(0, 194, 255, 1),
+            transparent 70%
+          );
+        }
+
+        .container {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .pricing-head {
+          text-align: center;
+          margin-bottom: 28px;
+
+          h1 {
+            margin: 0 0 8px 0;
+            font-size: 2.25rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+          }
+
+          p {
+            margin: 0;
+            color: var(--text-dim);
+            font-weight: 300;
+          }
+        }
+
+        /* Plans row */
+        .plans {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+          margin-top: 18px;
+
+          @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .plan-card {
+          background: var(--card-bg);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+          transition: transform 0.2s ease, box-shadow 0.2s ease,
+            border-color 0.2s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            border-color: rgba(127, 82, 255, 0.35);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55),
+              0 0 0 1px rgba(127, 82, 255, 0.12) inset;
+          }
+
+          .plan-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .title {
+              font-size: 1.05rem;
+              font-weight: 600;
+            }
+
+            .badge {
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              font-size: 0.75rem;
+              padding: 4px 8px;
+              border-radius: 10px;
+              border: 1px solid var(--border-strong);
+              background: rgba(255, 255, 255, 0.04);
+
+              .material-symbols-rounded {
+                font-size: 16px;
+              }
+            }
+
+            .badge-lifetime {
+              color: #ffd166;
+              border-color: rgba(255, 209, 102, 0.35);
+              background: rgba(255, 209, 102, 0.08);
+            }
+
+            .badge-popular {
+              color: #b9c6ff;
+              border-color: rgba(127, 82, 255, 0.35);
+              background: rgba(127, 82, 255, 0.12);
+            }
+          }
+
+          .subtitle {
+            margin: -6px 0 0 0;
+            color: var(--text-dim);
+            font-weight: 300;
+            font-size: 0.95rem;
+          }
+
+          .price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+
+            .amount {
+              font-size: 2.25rem;
+              font-weight: 600;
+            }
+            .unit {
+              color: var(--text-dim);
+              font-size: 0.95rem;
+            }
+          }
+
+          .cta {
+            margin-top: 4px;
+            display: flex;
+            gap: 8px;
+
+            a,
+            button {
+              appearance: none;
+              border: none;
+              cursor: pointer;
+              text-decoration: none;
+              display: inline-flex;
+              justify-content: center;
+              align-items: center;
+              gap: 8px;
+              padding: 10px 14px;
+              border-radius: 10px;
+              font-weight: 500;
+              color: black;
+              background: white;
+              transition: transform 0.15s ease, opacity 0.15s ease;
+
+              &:hover {
+                transform: translateY(-1px);
+                opacity: 0.9;
+              }
+            }
+
+            .ghost {
+              background: transparent;
+              color: var(--text-soft);
+              border: 1px solid var(--border-strong);
+
+              &:hover {
+                opacity: 1;
+                border-color: rgba(127, 82, 255, 0.35);
+              }
+            }
+
+            .primary {
+              background: linear-gradient(
+                90deg,
+                var(--accent-1),
+                var(--accent-2)
+              );
+              color: white;
+            }
+          }
+
+          .mini-points {
+            margin-top: 6px;
+            display: grid;
+            gap: 6px;
+
+            li {
+              list-style: none;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              color: var(--text-dim);
+              font-size: 0.95rem;
+
+              .material-symbols-rounded {
+                font-size: 18px;
+                color: var(--ok);
+              }
+            }
+          }
+        }
+
+        .plan-pro {
+          border-color: rgba(127, 82, 255, 0.3);
+          background: linear-gradient(
+              180deg,
+              rgba(127, 82, 255, 0.08),
+              rgba(59, 103, 206, 0.05)
+            ),
+            var(--card-bg);
+        }
+
+        /* Comparison table */
+        .table-wrap {
+          margin-top: 28px;
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          overflow: hidden;
+          background: rgba(255, 255, 255, 0.02);
+        }
+
+        .feature-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.95rem;
+
+          thead {
+            background: rgba(255, 255, 255, 0.04);
+          }
+
+          th,
+          td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            text-align: left;
+          }
+
+          th {
+            font-weight: 600;
+            color: var(--text-soft);
+          }
+
+          tbody tr.category {
+            background: rgba(255, 255, 255, 0.03);
+
+            td {
+              font-weight: 600;
+              letter-spacing: 0.02em;
+              text-transform: uppercase;
+              font-size: 0.78rem;
+              color: rgba(255, 255, 255, 0.6);
+            }
+          }
+
+          .check {
+            color: var(--ok);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            .material-symbols-rounded {
+              font-size: 20px;
+            }
+          }
+
+          .dash {
+            color: rgba(255, 255, 255, 0.45);
+          }
+
+          .note {
+            color: var(--text-dim);
+          }
+
+          /* Mobile: allow horizontal scroll */
+          @media (max-width: 900px) {
+            th,
+            td {
+              white-space: nowrap;
+            }
+          }
+        }
+
+        /* Bottom CTA row */
+        .cta-row {
+          margin-top: 22px;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+
+          @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+          }
+
+          a {
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            border: 1px solid var(--border-strong);
+            color: white;
+
+            &:hover {
+              transform: translateY(-1px);
+              opacity: 0.9;
+            }
+          }
+
+          .primary {
+            background: linear-gradient(
+              90deg,
+              var(--accent-1),
+              var(--accent-2)
+            );
+            border: none;
+          }
+        }
+
+        /* Small footer note within page */
+        .notes {
+          margin-top: 14px;
+          text-align: center;
+          color: var(--text-dim);
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="sf-pricing">
+      <div class="container">
+        <header class="pricing-head">
+          <h1>Pricing</h1>
+          <p>
+            Try SnapFit free. Upgrade to a lifetime Pro license or scale with a
+            Team subscription.
+          </p>
+        </header>
+
+        <!-- Plans -->
+        <section class="plans">
+          <!-- Free -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <span class="title">Free</span>
+            </div>
+            <p class="subtitle">Core snapping for single‑monitor setups.</p>
+            <div class="price">
+              <span class="amount">$0</span>
+              <span class="unit">forever</span>
+            </div>
+            <div class="cta">
+              <a class="primary" href="/download">Download Free</a>
+              <a class="ghost" href="#features">See features</a>
+            </div>
+            <ul class="mini-points">
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Snap and resize windows
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                5 custom presets
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Keyboard shortcuts (basic)
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pro Lifetime -->
+          <article class="plan-card plan-pro">
+            <div class="plan-top">
+              <span class="title">Pro</span>
+              <span class="badge badge-lifetime">
+                <span class="material-symbols-rounded">workspace_premium</span>
+                Lifetime
+              </span>
+            </div>
+            <p class="subtitle">
+              One‑time purchase. Unlock all advanced features forever.
+            </p>
+            <div class="price">
+              <span class="amount">$10</span>
+              <span class="unit">one‑time</span>
+            </div>
+            <div class="cta">
+              <a class="primary" href="/buy">Buy Pro license</a>
+              <a class="ghost" href="#comparison">Compare</a>
+            </div>
+            <ul class="mini-points">
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Unlimited presets & profiles
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Multi‑monitor + Spaces
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Rules & automation
+              </li>
+            </ul>
+          </article>
+
+          <!-- Team Subscription -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <span class="title">Team</span>
+              <span class="badge badge-popular">
+                <span class="material-symbols-rounded">groups</span>
+                Subscription
+              </span>
+            </div>
+            <p class="subtitle">
+              Everything in Pro plus sharing, management, and support.
+            </p>
+            <div class="price">
+              <span class="amount">$3</span>
+              <span class="unit">per user / month</span>
+            </div>
+            <div class="cta">
+              <a class="primary" href="/teams">Start Team trial</a>
+              <a class="ghost" href="/contact">Contact sales</a>
+            </div>
+            <ul class="mini-points">
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Shared presets & profiles
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Seat management
+              </li>
+              <li>
+                <span class="material-symbols-rounded">done</span>
+                Priority support
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Comparison -->
+        <section id="comparison" class="table-wrap">
+          <div style="overflow-x: auto">
+            <table class="feature-table">
+              <thead>
+                <tr>
+                  <th style="min-width: 240px">Features</th>
+                  <th>Free</th>
+                  <th>Pro (Lifetime)</th>
+                  <th>Team (Subscription)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Core -->
+                <tr class="category">
+                  <td>Core</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Snapping & resizing</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Included
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Included
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Included
+                  </td>
+                </tr>
+                <tr>
+                  <td>Custom presets</td>
+                  <td>5</td>
+                  <td>Unlimited</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <td>Keyboard shortcuts</td>
+                  <td>Basic set</td>
+                  <td>Full, editable</td>
+                  <td>Full, editable</td>
+                </tr>
+                <tr>
+                  <td>Grid overlay</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Profiles (Coding, Design, Focus…)</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Rules & automation</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Per‑app exceptions</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Layout sharing</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Export/import
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Team sharing
+                  </td>
+                </tr>
+
+                <!-- Displays -->
+                <tr class="category">
+                  <td>Displays & Spaces</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Single monitor</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Multi‑monitor support</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Per‑Space layouts</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+
+                <!-- Performance & platform -->
+                <tr class="category">
+                  <td>Performance & platform</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Apple Silicon optimized</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Intel Macs support</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Auto updates</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Optional
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Optional
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Optional
+                  </td>
+                </tr>
+                <tr>
+                  <td>Notarized by Apple</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+
+                <!-- Team & support -->
+                <tr class="category">
+                  <td>Team & support</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Seat management</td>
+                  <td class="dash">—</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Shared presets & profiles</td>
+                  <td class="dash">—</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Yes
+                  </td>
+                </tr>
+                <tr>
+                  <td>Priority support</td>
+                  <td class="dash">—</td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Email
+                  </td>
+                  <td class="check">
+                    <span class="material-symbols-rounded">check_small</span>
+                    Priority
+                  </td>
+                </tr>
+                <tr>
+                  <td>SLA options</td>
+                  <td class="dash">—</td>
+                  <td class="dash">—</td>
+                  <td class="note">On request</td>
+                </tr>
+
+                <!-- Licensing -->
+                <tr class="category">
+                  <td>Licensing</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Type</td>
+                  <td>Free</td>
+                  <td>One‑time license</td>
+                  <td>Subscription</td>
+                </tr>
+                <tr>
+                  <td>Trial / refund</td>
+                  <td>—</td>
+                  <td>14‑day refund</td>
+                  <td>14‑day trial</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="cta-row">
+          <a class="primary" href="/download">Download Free</a>
+          <a class="" href="/buy">Buy Pro Lifetime — $10</a>
+          <a class="" href="/teams">Start Team trial — $3 / user</a>
+        </section>
+
+        <p class="notes">
+          Prices in USD. Taxes may apply based on your region.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

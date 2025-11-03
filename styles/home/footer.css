@@ -1,6 +1,6 @@
 .sf-footer {
     position: relative;
-    padding-block: 6rem 3rem;
+    padding-block: 3rem 3rem;
     color: rgba(255, 255, 255, 0.8);
     z-index: 2;
     background: linear-gradient(180deg,
@@ -55,10 +55,7 @@
             }
         }
 
-        .socials li {
-            display: inline-block;
-            margin-right: 0.8rem;
-        }
+        .socials li {}
     }
 
     .footer-line {
@@ -134,10 +131,8 @@
                 button {
                     border: none;
                     border-radius: 8px;
-                    background: linear-gradient(90deg,
-                            rgba(59, 103, 206, 1),
-                            rgba(127, 82, 255, 1));
-                    color: white;
+                    background: ghostwhite;
+                    color: black;
                     padding: 0.5rem 1rem;
                     cursor: pointer;
                     font-weight: 500;
