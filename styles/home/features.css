@@ -1,0 +1,157 @@
+.sf-features {
+
+    /* equal row heights for the feature grid */
+    .sf-grid {
+        grid-auto-rows: 1fr;
+    }
+
+    /* Stats row tweaks */
+    .sf-stats {
+        li {
+            place-self: stretch;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        .sf-stat {
+            padding: 1rem;
+            background: #131313;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            align-self: stretch;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 14px 36px rgba(0, 0, 0, 0.5),
+                    0 0 0 1px rgba(127, 82, 255, 0.15) inset;
+            }
+        }
+    }
+
+    /* Card base */
+    .sf-card {
+        background: #131313;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(127, 82, 255, 0.15) inset;
+        }
+
+        p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 300;
+        }
+
+        .sf-card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            h3 {
+                margin: 0;
+                font-size: 1.1rem;
+                font-weight: 500;
+            }
+        }
+
+        .sf-icon {
+            font-size: 22px;
+            color: #c7d3ff;
+        }
+
+        .sf-cta {
+            margin-top: auto;
+            color: #9cb6ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    /* Variants */
+    .sf-card-hero {
+        background:
+            linear-gradient(180deg,
+                rgba(59, 103, 206, 0.12),
+                rgba(127, 82, 255, 0.08)),
+            #141414;
+        border-color: rgba(127, 82, 255, 0.25);
+    }
+
+    .sf-card-wide {
+        background:
+            radial-gradient(600px 200px at 10% 100%,
+                rgba(79, 70, 229, 0.15),
+                transparent 60%),
+            #131313;
+    }
+
+    /* Chips */
+    .sf-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+
+        .sf-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.75rem;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+    }
+
+    /* Inline badge for Pro */
+    .sf-chip-pro {
+        margin-left: auto;
+        color: #ffd166;
+        border: 1px solid rgba(255, 209, 102, 0.35);
+        background: rgba(255, 209, 102, 0.08);
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-size: 0.75rem;
+    }
+
+    /* Section badges */
+    .sf-badges {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+
+        .sf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.85rem;
+        }
+    }
+}

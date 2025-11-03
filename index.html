@@ -8,7 +8,7 @@
 
     <!-- Universal styles -->
     <link rel="stylesheet" href="./styles/reset.css" />
-    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/home/style.css" />
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
@@ -108,7 +108,7 @@
             </div>
         </div>
     </main>
-    <section id="features" class="sf-features relative isolate py-24">
+    <section id="features" class="sf-features relative py-24">
         <div class="container mx-auto px-6">
             <p class="text-[#7fa1ff] uppercase tracking-[0.12em] text-xs md:text-sm mb-2">
                 Features
@@ -117,12 +117,11 @@
                 Work faster with smarter windows
             </h2>
             <p class="text-white/70 font-light mt-2">
-                SnapFit keeps your desktop organized so you can stay in flow.
+                Moka keeps your desktop organized so you can stay in flow.
             </p>
 
 
             <div class="sf-grid grid gap-4 md:gap-5 md:grid-cols-3 mt-6" data-reveal-group>
-                <!-- Snap anywhere -->
                 <article class="sf-card" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">drag_indicator</span>
@@ -135,7 +134,6 @@
                     <a class="sf-cta" href="#gallery">See example</a>
                 </article>
 
-                <!-- Custom grids -->
                 <article class="sf-card" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">view_quilt</span>
@@ -150,7 +148,6 @@
                     <a class="sf-cta" href="#presets">Browse presets</a>
                 </article>
 
-                <!-- Keyboard shortcuts (hero) -->
                 <article class="sf-card sf-card-hero md:row-span-2" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">switch_access_shortcut</span>
@@ -163,7 +160,6 @@
                     <a class="sf-cta" href="#shortcuts">View cheat sheet</a>
                 </article>
 
-                <!-- Rules and automation -->
                 <article class="sf-card" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">rule</span>
@@ -177,7 +173,6 @@
                     <a class="sf-cta" href="#how">See rule examples</a>
                 </article>
 
-                <!-- Multi‑monitor + Spaces -->
                 <article class="sf-card" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">desktop_windows</span>
@@ -185,13 +180,12 @@
                         <span class="sf-chip sf-chip-pro">Pro</span>
                     </div>
                     <p>
-                        Save layouts per display and per Space. SnapFit remembers when you
+                        Save layouts per display and per Space. Moka remembers when you
                         reconnect.
                     </p>
                     <a class="sf-cta" href="#features">Learn more</a>
                 </article>
 
-                <!-- Wide: Profiles -->
                 <article class="sf-card sf-card-wide md:col-span-2" data-reveal-item>
                     <div class="sf-card-head">
                         <span class="material-symbols-rounded sf-icon">account_tree</span>
@@ -208,15 +202,15 @@
                             <span class="block text-lg font-medium">60+</span>
                             <span class="text-white/65 text-xs">actions & shortcuts</span>
                         </li>
-                        <li class="rounded-lg bg-white/5 border border-white/10 p-4" data-reveal-item>
+                        <li class="sf-stat" data-reveal-item>
                             <span class="block text-lg font-medium">12+</span>
                             <span class="text-white/65 text-xs">one‑click layouts</span>
                         </li>
-                        <li class="rounded-lg bg-white/5 border border-white/10 p-4" data-reveal-item>
+                        <li class="sf-stat" data-reveal-item>
                             <span class="block text-lg font-medium">&lt;1%</span>
                             <span class="text-white/65 text-xs">idle CPU</span>
                         </li>
-                        <li class="rounded-lg bg-white/5 border border-white/10 p-4" data-reveal-item>
+                        <li class="sf-stat" data-reveal-item>
                             <span class="block text-lg font-medium">&lt;35MB</span>
                             <span class="text-white/65 text-xs">idle RAM</span>
                         </li>
@@ -337,6 +331,342 @@
             </p>
         </div>
     </section>
+    <section id="use-cases" class="sf-usecases relative py-24">
+        <div class="container mx-auto px-6">
+            <p class="text-[#7fa1ff] uppercase tracking-[0.12em] text-xs md:text-sm mb-2">
+                Use cases
+            </p>
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-6">
+                Built for the way you work
+            </h2>
+            <p class="text-white/70 font-light max-w-2xl mb-10">
+                Whether you’re writing code, designing interfaces, hosting meetings, or
+                researching ideas, SnapFit adapts to your workflow. Create layouts for
+                every context and switch between them instantly — no window dragging,
+                no wasted time.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5" data-reveal-group>
+                <!-- Developers -->
+                <article class="uc-card" data-reveal-item>
+                    <div class="uc-head">
+                        <span class="material-symbols-rounded uc-icon">terminal</span>
+                        <h3>Developers</h3>
+                    </div>
+
+                    <div class="uc-diagram diag-dev">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                    </div>
+
+                    <ul class="uc-points">
+                        <li>
+                            <span class="key">Outcome</span>
+                            Terminal, editor, and browser arranged in one keystroke.
+                        </li>
+                        <li>
+                            <span class="key">Typical setup</span>
+                            Editor centered, terminal bottom, browser right.
+                        </li>
+                        <li class="best">
+                            <span class="key">Best presets</span>
+                            <span class="uc-chip">Golder Ratio</span>
+                            <span class="uc-chip">Three Column</span>
+                            <span class="uc-chip">Chat + Code</span>
+                        </li>
+                    </ul>
+
+                    <p class="uc-tip">
+                        <span class="material-symbols-rounded">tips_and_updates</span>
+                        Cycle through profiles before a stand‑up, then flip back to Coding.
+                    </p>
+                </article>
+
+                <!-- Designers -->
+                <article class="uc-card" data-reveal-item>
+                    <div class="uc-head">
+                        <span class="material-symbols-rounded uc-icon">design_services</span>
+                        <h3>Designers</h3>
+                    </div>
+
+                    <div class="uc-diagram diag-design">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+
+                    <ul class="uc-points">
+                        <li>
+                            <span class="key">Outcome</span>
+                            Canvas front and center; palettes and assets docked neatly.
+                        </li>
+                        <li>
+                            <span class="key">Typical setup</span>
+                            Design tool centered, assets left, handoff/browser right.
+                        </li>
+                        <li class="best">
+                            <span class="key">Best presets</span>
+                            <span class="uc-chip">Golden Ratio</span>
+                            <span class="uc-chip">Center Stage</span>
+                        </li>
+                    </ul>
+
+                    <p class="uc-tip">
+                        <span class="material-symbols-rounded">tips_and_updates</span>
+                        Toggle a “Review” profile for presenting on external displays.
+                    </p>
+                </article>
+
+                <!-- Remote work -->
+                <article class="uc-card" data-reveal-item>
+                    <div class="uc-head">
+                        <span class="material-symbols-rounded uc-icon">video_chat</span>
+                        <h3>Remote work</h3>
+                    </div>
+
+                    <div class="uc-diagram diag-remote">
+                        <div class="pane a"></div>
+                        <div class="pane b call"></div>
+                        <div class="pane c"></div>
+                    </div>
+
+                    <ul class="uc-points">
+                        <li>
+                            <span class="key">Outcome</span>
+                            Call, notes, and doc layout you can summon in seconds.
+                        </li>
+                        <li>
+                            <span class="key">Typical setup</span>
+                            Call top‑right, notes left, doc bottom‑right.
+                        </li>
+                        <li class="best">
+                            <span class="key">Best presets</span>
+                            <span class="uc-chip">Video Call + Notes</span>
+                            <span class="uc-chip">Focus Left</span>
+                        </li>
+                    </ul>
+
+                    <p class="uc-tip">
+                        <span class="material-symbols-rounded">tips_and_updates</span>
+                        Pause snapping during a presentation with a single shortcut.
+                    </p>
+                </article>
+
+                <!-- Research and writing -->
+                <article class="uc-card" data-reveal-item>
+                    <div class="uc-head">
+                        <span class="material-symbols-rounded uc-icon">menu_book</span>
+                        <h3>Research and writing</h3>
+                    </div>
+
+                    <div class="uc-diagram diag-research">
+                        <div class="pane a"></div>
+                        <div class="pane b"></div>
+                        <div class="pane c"></div>
+                    </div>
+
+                    <ul class="uc-points">
+                        <li>
+                            <span class="key">Outcome</span>
+                            Read, capture, and draft without window juggling.
+                        </li>
+                        <li>
+                            <span class="key">Typical setup</span>
+                            Browser left, notes center, PDF/reference right.
+                        </li>
+                        <li class="best">
+                            <span class="key">Best presets</span>
+                            <span class="uc-chip">Research Mode</span>
+                            <span class="uc-chip">Two Column</span>
+                        </li>
+                    </ul>
+
+                    <p class="uc-tip">
+                        <span class="material-symbols-rounded">tips_and_updates</span>
+                        Create a “Writing” profile with a focus layout and muted alerts.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="sf-faq">
+        <div class="container">
+            <h2>Frequently asked questions</h2>
+
+            <div class="faq-list">
+                <details>
+                    <summary>How is SnapFit different from Stage Manager or built‑in snapping?</summary>
+                    <p>
+                        SnapFit gives you custom grids, rules, profiles, and shortcut‑driven
+                        layouts across multiple monitors and Spaces.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does it work with multiple monitors and Spaces?</summary>
+                    <p>
+                        Yes. Presets can be saved per display and per Space, and SnapFit
+                        remembers placements when you reconnect displays.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Will it conflict with other window tools?</summary>
+                    <p>
+                        You can run them together, but for the best experience disable
+                        overlapping shortcuts or use SnapFit’s global pause.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Are shortcuts customizable?</summary>
+                    <p>
+                        Every action can be remapped. You can import/export your shortcut set
+                        and presets.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What permissions do you need and why?</summary>
+                    <p>
+                        Accessibility permission allows SnapFit to move and resize windows. No
+                        other sensitive permissions are required.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does it support Intel Macs?</summary>
+                    <p>
+                        Yes—Intel is supported on macOS 12+. Apple Silicon builds are
+                        optimized.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How do I pause SnapFit quickly?</summary>
+                    <p>
+                        Use the menu bar toggle or a dedicated pause/resume shortcut you can
+                        set in preferences.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How heavy is it on resources?</summary>
+                    <p>
+                        It’s built to stay light in the background; idle usage is designed to
+                        be minimal even on multi‑monitor setups.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How do updates and licensing work?</summary>
+                    <p>
+                        Free updates within your chosen plan; Pro and Team include priority
+                        support. Details can live on a simple Licensing page.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What’s your refund or trial policy?</summary>
+                    <p>14‑day refund window keeps it friendly.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <footer id="footer" class="sf-footer relative isolate">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Product -->
+                <div>
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#changelog">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#docs">Docs</a></li>
+                        <li><a href="#shortcuts">Shortcuts</a></li>
+                        <li><a href="#presets">Presets</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#press">Press Kit</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#privacy">Privacy</a></li>
+                        <li><a href="#terms">Terms</a></li>
+                        <li><a href="#license">License</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h3>Social</h3>
+                    <ul class="socials">
+                        <li>
+                            <a href="https://github.com/" target="_blank">GitHub</a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/" target="_blank">Twitter</a>
+                        </li>
+                        <li>
+                            <a href="https://mastodon.social" target="_blank">Mastodon</a>
+                        </li>
+                        <li>
+                            <a href="https://youtube.com/" target="_blank">YouTube</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Divider line -->
+            <div class="footer-line"></div>
+
+            <!-- Utility -->
+            <div class="footer-utility">
+                <p>
+                    macOS 12+ • Apple Silicon and Intel supported • Notarized for macOS
+                </p>
+                <p>Support: <a href="mailto:hello@snapfit.app">hello@snapfit.app</a></p>
+                <p>© SnapFit 2025</p>
+            </div>
+
+            <!-- Optional extras -->
+            <div class="footer-extra">
+                <form class="newsletter" action="#" method="GET">
+                    <label for="email">Get monthly productivity tips & preset updates</label>
+                    <div class="field">
+                        <input type="email" id="email" name="email" placeholder="Your email" required />
+                        <button type="submit">Subscribe</button>
+                    </div>
+                </form>
+
+                <p class="version">
+                    Current version: <a href="#changelog">1.0.0</a>
+                </p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

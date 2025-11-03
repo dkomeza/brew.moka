@@ -48,9 +48,9 @@ function handleIframe() {
     const inIframe = window.self !== window.top;
 
     if (inIframe) {
-        const tryDemo = document.querySelector("a.demo");
-        if (tryDemo) {
-            tryDemo.style.display = "none"
+        const tryDemo = document.querySelectorAll("a.demo, li.demo");
+        for (const el of tryDemo) {
+            el.style.display = "none"
         }
     }
 }
@@ -145,20 +145,36 @@ function particles() {
 };
 
 function fadeUp() {
-    document.documentElement.classList.add('js');
+    const convertTime = (time) => {
+        if (typeof time !== 'string') return 0;
 
-    const reduce =
-        window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const trimmed = time.trim().toLowerCase();
 
-    if (reduce || !('IntersectionObserver' in window)) return;
+        if (trimmed.endsWith('ms')) {
+            return parseFloat(trimmed);
+        }
+
+        if (trimmed.endsWith('s')) {
+            return parseFloat(trimmed) * 1000;
+        }
+
+        const num = parseFloat(trimmed);
+        return isNaN(num) ? 0 : num;
+    }
 
     const revealSingle = (el, index = 0, baseDelay = 100) => {
-        // Allow per-element override via --reveal-delay
-        if (!el.style.getPropertyValue('--reveal-delay')) {
+        if (!getComputedStyle(el).getPropertyValue("--reveal-delay")) {
             el.style.setProperty('--reveal-delay', `${index * baseDelay}ms`);
         }
+        el.classList.add('in-transition')
         el.classList.add('is-visible');
+
+        const delay = convertTime(getComputedStyle(el).getPropertyValue("--reveal-delay"))
+        const duration = convertTime(getComputedStyle(el).getPropertyValue("--reveal-duration"))
+
+        setTimeout(() => {
+            el.classList.remove("in-transition")
+        }, delay + duration)
     };
 
     const observer = new IntersectionObserver(
@@ -176,19 +192,15 @@ function fadeUp() {
                     revealSingle(target);
                 }
 
-                // Reveal once
                 obs.unobserve(target);
             });
         },
         {
             root: null,
-            // Trigger slightly before fully in view
-            rootMargin: '0px 0px 0px 0px',
-            threshold: 0.3,
+            rootMargin: '-100px 0px -100px 0px',
         }
     );
 
-    // Observe groups and standalone reveal elements
     document
         .querySelectorAll('[data-reveal-group], [data-reveal]')
         .forEach((el) => observer.observe(el));

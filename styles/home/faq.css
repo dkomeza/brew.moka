@@ -1,0 +1,141 @@
+/* FAQ Section – minimal markup, rich effects */
+.sf-faq {
+    z-index: 1;
+    position: relative;
+    padding-block: 6rem;
+    color: white;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.18;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* top-left: soft coral–pink glow */
+    &::before {
+        top: -320px;
+        left: -250px;
+        background: radial-gradient(circle at center,
+                rgba(255, 100, 150, 1),
+                rgba(255, 140, 200, 0.4) 40%,
+                transparent 70%);
+    }
+
+    /* bottom-right: cool teal–violet blend */
+    &::after {
+        bottom: -200px;
+        right: -180px;
+        background: radial-gradient(circle at center,
+                rgba(0, 180, 255, 1),
+                rgba(120, 100, 255, 0.4) 35%,
+                transparent 70%);
+    }
+
+    .container {
+        max-width: 42rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 2.5rem;
+        color: white;
+    }
+
+    /* Core FAQ List */
+    .faq-list {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+    }
+
+    details {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1rem 0;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        &[open] {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        summary {
+            position: relative;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            outline: none;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            /* remove default triangle */
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            /* add custom arrow */
+            &::after {
+                content: "expand_more";
+                font-family: "Material Symbols Rounded";
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                font-size: 1.2rem;
+                color: rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        &[open] summary::after {
+            transform: rotate(180deg);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        p {
+            margin: 0.75rem 0 0 0;
+            padding-left: 1px;
+            font-weight: 300;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            animation: faq-fade 0.3s ease;
+        }
+    }
+
+    @media (max-width: 640px) {
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        details summary {
+            font-size: 0.95rem;
+        }
+    }
+}
+
+/* animation for answers */
+@keyframes faq-fade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
