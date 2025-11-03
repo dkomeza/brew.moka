@@ -140,7 +140,7 @@ const convertTime = (time) => {
     return isNaN(num) ? 0 : num;
 }
 
-const revealSingle = (el, index = 0, baseDelay = 200) => {
+const revealSingle = (el, index = 0, baseDelay = 100) => {
     if (!getComputedStyle(el).getPropertyValue("--reveal-delay")) {
         el.style.setProperty('--reveal-delay', `${index * baseDelay}ms`);
     }
