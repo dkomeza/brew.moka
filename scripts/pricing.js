@@ -90,8 +90,6 @@ function particles() {
     draw();
 };
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
     // The fact that I have to do this is complete and utter BS
     window.addEventListener("scroll", handleScroll);

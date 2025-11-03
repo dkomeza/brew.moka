@@ -74,6 +74,11 @@ nav.header {
             a {
                 text-decoration: none;
                 cursor: pointer;
+                transition: 0.2s;
+            }
+
+            a:hover {
+                color: #3B67CE;
             }
         }
 
@@ -90,6 +95,13 @@ nav.header {
         li.demo {
             display: none;
         }
+
+        a[aria-disabled="true"] {
+            opacity: 0.6;
+            cursor: unset;
+            pointer-events: none;
+        }
+
 
         li.download a {
             display: block;
@@ -186,4 +198,3 @@ nav.header {
 }
 
 @media screen and (min-width: 1280px) {}
-

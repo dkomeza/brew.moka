@@ -136,7 +136,6 @@ main::after {
     .link-container {
         display: flex;
         flex-wrap: wrap;
-        /* justify-content: center; */
         gap: 1rem;
 
         a {
@@ -153,6 +152,7 @@ main::after {
             background-color: #3B67CE;
             display: none;
         }
+
 
         a.download {
             background-color: ghostwhite;
