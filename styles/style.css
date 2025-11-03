@@ -73,6 +73,7 @@ nav.header {
 
             a {
                 text-decoration: none;
+                cursor: pointer;
             }
         }
 

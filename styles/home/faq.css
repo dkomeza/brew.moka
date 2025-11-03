@@ -55,15 +55,16 @@
 
     /* Core FAQ List */
     .faq-list {
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
         display: flex;
         flex-direction: column;
     }
 
     details {
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 1rem 0;
+        padding: 1rem;
+        margin-top: 1rem;
         transition: background-color 0.3s ease;
+        border-radius: 1rem;
 
         &:hover {
             background-color: rgba(255, 255, 255, 0.04);
