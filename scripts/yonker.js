@@ -9,6 +9,7 @@ const images = [
     "sjuv2te5q5bf1.png",
     "i9rplwjvcxyf1.png",
     "tnqn7352xppf1.png",
+    "end4-2-summer.mp4",
     "x3u4owrw4imf1.png",
     "gjmfgsk2aoff1.png",
     "pd8y5jw152ye1.png",
@@ -16,6 +17,7 @@ const images = [
     "9xc2jqc835mf1.png",
     "e0jhxzf0fnge1.png",
     "xx1j09jbo29e1.png",
+    "flicko-1-winter.mp4",
     "f91jnxeg8noe1.png",
     "3ecyc7e0kbkf1.png",
     "ra64tqzd4l5f1.png",
@@ -42,6 +44,7 @@ const images = [
     "l269401869xe1.png",
     "9k55wn4k97lf1.png",
     "1gcgwscmfgef1.png",
+    "flafy-1-winter.mp4",
     "nmxkw5lsua8f1.png",
     "5w85prox9kgf1.png",
     "q54tuo7csklf1.png",
@@ -152,14 +155,17 @@ const revealSingle = (el, index = 0, baseDelay = 200) => {
     }, delay + duration)
 };
 
+function isVideo(filename) {
+    return /\.(mp4|webm|mov|m4v|ogg)$/i.test(filename);
+}
 
 const promises = []
 
 document.addEventListener("DOMContentLoaded", async () => {
     const grid = document.querySelector(".gallery-grid");
 
-    images.forEach((src) => {
-        const name = src.split("/").pop();
+    images.forEach((file) => {
+        const name = file.split("/").pop();
         const h = hashText(name);
         const title = pick(headings, h);
         const desc = pick(descriptions, h >> 2, 3);
@@ -168,24 +174,43 @@ document.addEventListener("DOMContentLoaded", async () => {
         article.className = "gallery-item";
         article.setAttribute("data-reveal", "");
 
+        const src = `./public/hyprland/${name}`;
+        const mediaTag = isVideo(name)
+            ? `<video src="${src}" muted loop playsinline></video>`
+            : `<img src="${src}" alt="${title}">`;
+
         article.innerHTML = `
-      <img src=".\/public\/hyprland\/${src}" alt="${title}" />
+      ${mediaTag}
       <div class="overlay">
         <h3>${title}</h3>
         <span>${desc}</span>
-      </div>
-    `;
-
+      </div>`;
         const image = article.querySelector("img")
-        const promise = new Promise((resolve, reject) => {
-            setTimeout(reject, 2000);
-            image.addEventListener("load", () => {
-                console.log("Image loaded")
-                resolve();
-            })
-        });
-        promises.push(promise)
 
+        if (image) {
+            const promise = new Promise((resolve, reject) => {
+                setTimeout(reject, 2000);
+                image.addEventListener("load", () => {
+                    resolve();
+                })
+            });
+            promises.push(promise)
+        }
+
+        const video = article.querySelector("video")
+        if (video) {
+            article.addEventListener("mouseenter", () => {
+                video.play();
+                article.classList.add("playing")
+            })
+
+            article.addEventListener("mouseleave", () => {
+                video.pause();
+                article.classList.remove("playing")
+            })
+        }
+
+        if (isVideo(file)) article.classList.add("video");
 
         grid.appendChild(article);
     });
