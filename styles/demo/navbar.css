@@ -154,9 +154,10 @@
 }
 
 @media screen and (min-width: 600px) {
-
-  .separator,
-  .trash {
-    display: block;
+  .macos nav.dock {
+    .separator,
+    .trash {
+      display: block;
+    }
   }
 }

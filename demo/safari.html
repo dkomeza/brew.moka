@@ -7,23 +7,23 @@
 	<title>MacOS</title>
 
 	<script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
-	<script src="../scripts/footerClock.js"></script>
-	<script src="../scripts/calendar.js"></script>
+	<script src="../scripts/demo/footerClock.js"></script>
+	<script src="../scripts/demo/calendar.js"></script>
+	<script src="../scripts/demo/moka.js"></script>
 
 	<!-- Universal styles -->
-	<link rel="stylesheet" href="../styles/reset.css" />
-	<link rel="stylesheet" href="../styles/main.css" />
-	<link rel="stylesheet" href="../styles/navbar.css" />
-	<link rel="stylesheet" href="../styles/footer.css" />
-	<link rel="stylesheet" href="../styles/home/calendar.css" />
-	<link rel="stylesheet" href="../styles/application.css" />
+	<link rel="stylesheet" href="../styles/demo/main.css" />
+	<link rel="stylesheet" href="../styles/demo/navbar.css" />
+	<link rel="stylesheet" href="../styles/demo/footer.css" />
+	<link rel="stylesheet" href="../styles/demo/calendar.css" />
+	<link rel="stylesheet" href="../styles/demo/application.css" />
 	<link rel="stylesheet"
 		href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 	<style>
 		.material-symbols-rounded {
-            width: 1em;
-            height: 1em;
-            overflow: hidden;
+			width: 1em;
+			height: 1em;
+			overflow: hidden;
 			font-variation-settings:
 				'FILL' 0,
 				'wght' 400,
@@ -35,11 +35,16 @@
 			font-variation-settings: 'wght' 700;
 		}
 	</style>
+
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body class="macos">
+
 	<div class="application-wrapper">
+
 		<div class="application-container">
+
 			<div class="application safari">
 				<div class="application-border">
 					<div class="left">
@@ -100,6 +105,19 @@
 			</div>
 		</div>
 		<main class="desktop">
+			<div class="edges">
+				<div class="preview"></div>
+				<div class="edge" data-edge-top></div>
+				<div class="edge" data-edge-top-right></div>
+				<div class="edge" data-edge-top-left></div>
+				<div class="edge" data-edge-right-top></div>
+				<div class="edge" data-edge-right></div>
+				<div class="edge" data-edge-right-bottom></div>
+				<div class="edge" data-edge-left-top></div>
+				<div class="edge" data-edge-left></div>
+				<div class="edge" data-edge-left-bottom></div>
+			</div>
+
 			<div id="calendar" class="calendar">
 				<span class="calendar-month"></span>
 				<div class="calendar-days"></div>
