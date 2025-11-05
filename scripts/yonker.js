@@ -215,28 +215,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         grid.appendChild(article);
     });
 
-    await Promise.all(promises);
+    setTimeout(() => {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                let i = 0;
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const target = entry.target;
 
-    // let initialLoad = true;
+                    revealSingle(target, i++);
 
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            let i = 0;
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const target = entry.target;
+                    obs.unobserve(target);
+                });
+            },
+            {
+                root: null,
+                // threshold: 0.5,
+                rootMargin: "-100px 0px -100px 0px"
+            }
+        );
 
-                revealSingle(target, i++);
-
-                obs.unobserve(target);
-            });
-        },
-        {
-            root: null,
-            // threshold: 0.5,
-            rootMargin: "-100px 0px -100px 0px"
-        }
-    );
-
-    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+        document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    }, 100)
 })

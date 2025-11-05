@@ -61,10 +61,11 @@
         position: relative;
         z-index: 1;
         padding: 0 1.5rem;
+        gap: 1.5rem;
     }
 
     .gallery-item {
-        margin: 1.5rem 0.75rem;
+        margin: 1.5rem 0;
         position: relative;
         overflow: hidden;
         border-radius: 16px;
