@@ -1,261 +1,261 @@
 const media = [
     {
-        "name": "0xfva9h3l88e1.png",
+        "name": "0xfva9h3l88e1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "1vwmask1bq9f1.png",
+        "name": "1vwmask1bq9f1.webp",
         "type": "image",
         "aspectRatio": 0.533
     },
     {
-        "name": "c3kzfskccxhf1.png",
+        "name": "c3kzfskccxhf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "xooc2p4l8jee1.png",
+        "name": "xooc2p4l8jee1.webp",
         "type": "image",
         "aspectRatio": 1.779
     },
     {
-        "name": "soer3eju7bxe1.png",
+        "name": "soer3eju7bxe1.webp",
         "type": "image",
         "aspectRatio": 1.416
     },
     {
-        "name": "zg0hoz8zt9se1.png",
+        "name": "zg0hoz8zt9se1.webp",
         "type": "image",
         "aspectRatio": 1.004
     },
     {
-        "name": "xaezhstzmnpe1.png",
+        "name": "xaezhstzmnpe1.webp",
         "type": "image",
         "aspectRatio": 1.6
     },
     {
-        "name": "sjuv2te5q5bf1.png",
+        "name": "sjuv2te5q5bf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "i9rplwjvcxyf1.png",
+        "name": "i9rplwjvcxyf1.webp",
         "type": "image",
         "aspectRatio": 1.776
     },
     {
-        "name": "tnqn7352xppf1.png",
+        "name": "tnqn7352xppf1.webp",
         "type": "image",
         "aspectRatio": 1.716
     },
     {
-        "name": "end4-2-summer.mp4",
+        "name": "end4-2-summer.webm",
         "type": "video",
         "aspectRatio": 1.778
     },
     {
-        "name": "x3u4owrw4imf1.png",
+        "name": "x3u4owrw4imf1.webp",
         "type": "image",
         "aspectRatio": 1.8
     },
     {
-        "name": "gjmfgsk2aoff1.png",
+        "name": "gjmfgsk2aoff1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "pd8y5jw152ye1.png",
+        "name": "pd8y5jw152ye1.webp",
         "type": "image",
         "aspectRatio": 1.948
     },
     {
-        "name": "63yyxbbgwa8f1.png",
+        "name": "63yyxbbgwa8f1.webp",
         "type": "image",
         "aspectRatio": 0.976
     },
     {
-        "name": "9xc2jqc835mf1.png",
+        "name": "9xc2jqc835mf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "e0jhxzf0fnge1.png",
+        "name": "e0jhxzf0fnge1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "xx1j09jbo29e1.png",
+        "name": "xx1j09jbo29e1.webp",
         "type": "image",
         "aspectRatio": 1.02
     },
     {
-        "name": "flicko-1-winter.mp4",
+        "name": "flicko-1-winter.webm",
         "type": "video",
         "aspectRatio": 1.778
     },
     {
-        "name": "f91jnxeg8noe1.png",
+        "name": "f91jnxeg8noe1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "3ecyc7e0kbkf1.png",
+        "name": "3ecyc7e0kbkf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "ra64tqzd4l5f1.png",
+        "name": "ra64tqzd4l5f1.webp",
         "type": "image",
         "aspectRatio": 1.368
     },
     {
-        "name": "zav3qtuabgkf1.png",
+        "name": "zav3qtuabgkf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "imapvj1e1vye1.png",
+        "name": "imapvj1e1vye1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "xkq45k3jxf4e1.png",
+        "name": "xkq45k3jxf4e1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "9okc2wxxpjjf1.png",
+        "name": "9okc2wxxpjjf1.webp",
         "type": "image",
         "aspectRatio": 1.6
     },
     {
-        "name": "kvtquebecg9e1.png",
+        "name": "kvtquebecg9e1.webp",
         "type": "image",
         "aspectRatio": 1.779
     },
     {
-        "name": "8y4da2akmtif1.png",
+        "name": "8y4da2akmtif1.webp",
         "type": "image",
         "aspectRatio": 1.779
     },
     {
-        "name": "sm2hnhcbatmf1.png",
+        "name": "sm2hnhcbatmf1.webp",
         "type": "image",
         "aspectRatio": 2.165
     },
     {
-        "name": "x9ok4wq9eh8e1.png",
+        "name": "x9ok4wq9eh8e1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "27tpuqu5dx7f1.png",
+        "name": "27tpuqu5dx7f1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "znjoh9u4tdmf1.png",
+        "name": "znjoh9u4tdmf1.webp",
         "type": "image",
         "aspectRatio": 1.779
     },
     {
-        "name": "gnqh02r1tkwe1.png",
+        "name": "gnqh02r1tkwe1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "4zwt2mwmaekf1.png",
+        "name": "4zwt2mwmaekf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "gd0l3tx5m3xe1.png",
+        "name": "gd0l3tx5m3xe1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "np1ki01mg3ee1.png",
+        "name": "np1ki01mg3ee1.webp",
         "type": "image",
         "aspectRatio": 1.6
     },
     {
-        "name": "wch29epvpvaf1.png",
+        "name": "wch29epvpvaf1.webp",
         "type": "image",
         "aspectRatio": 1.781
     },
     {
-        "name": "19td3kw9xzae1.png",
+        "name": "19td3kw9xzae1.webp",
         "type": "image",
         "aspectRatio": 1.779
     },
     {
-        "name": "dcwrgcjkw1gf1.png",
+        "name": "dcwrgcjkw1gf1.webp",
         "type": "image",
         "aspectRatio": 2.3
     },
     {
-        "name": "8n7see69xmnf1.png",
+        "name": "8n7see69xmnf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "87uz58jmbj8f1.png",
+        "name": "87uz58jmbj8f1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "fp2x8ix8uznf1.png",
+        "name": "fp2x8ix8uznf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "l269401869xe1.png",
+        "name": "l269401869xe1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "9k55wn4k97lf1.png",
+        "name": "9k55wn4k97lf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "1gcgwscmfgef1.png",
+        "name": "1gcgwscmfgef1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "flafy-1-winter.mp4",
+        "name": "flafy-1-winter.webm",
         "type": "video",
         "aspectRatio": 1.778
     },
     {
-        "name": "nmxkw5lsua8f1.png",
+        "name": "nmxkw5lsua8f1.webp",
         "type": "image",
         "aspectRatio": 0.605
     },
     {
-        "name": "5w85prox9kgf1.png",
+        "name": "5w85prox9kgf1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "q54tuo7csklf1.png",
+        "name": "q54tuo7csklf1.webp",
         "type": "image",
         "aspectRatio": 6.316
     },
     {
-        "name": "dwpyn2pn5rtf1.png",
+        "name": "dwpyn2pn5rtf1.webp",
         "type": "image",
         "aspectRatio": 1.599
     },
     {
-        "name": "s4rslrr3kd5f1.png",
+        "name": "s4rslrr3kd5f1.webp",
         "type": "image",
         "aspectRatio": 1.778
     },
     {
-        "name": "w1mp31p40d3e1.png",
+        "name": "w1mp31p40d3e1.webp",
         "type": "image",
         "aspectRatio": 0.825
     }
