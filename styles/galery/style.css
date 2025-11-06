@@ -130,6 +130,30 @@
         }
     }
 
+    /* .gallery-item .skeleton { */
+    /*     position: absolute; */
+    /*     inset: 0; */
+    /*     background-color: red; */
+    /*     transition: opacity 0.4s; */
+    /* } */
+
+    .gallery-item {
+        .skeleton {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, #4a4a4a 8%, #5a5a5a 18%, #4a4a4a 33%);
+            border-radius: 5px;
+            background-size: 200% 100%;
+            animation: 1.5s shine linear infinite;
+            transition: opacity 0.4s;
+        }
+    }
+
+    .gallery-item.loaded .skeleton {
+        opacity: 0;
+        pointer-events: none;
+    }
+
     .gallery-item.video {
         position: relative;
         overflow: hidden;
@@ -185,6 +209,12 @@
             0 0 14px 3px rgba(59, 103, 206, 0.35),
             0 0 28px 10px rgba(127, 82, 255, 0.3);
     }
+}
+
+@keyframes shine {
+  to {
+    background-position-x: -200%;
+  }
 }
 
 @media screen and (min-width: 640px) {

@@ -1,57 +1,265 @@
-const images = [
-    "0xfva9h3l88e1.png",
-    "1vwmask1bq9f1.png",
-    "c3kzfskccxhf1.png",
-    "xooc2p4l8jee1.png",
-    "soer3eju7bxe1.png",
-    "zg0hoz8zt9se1.png",
-    "xaezhstzmnpe1.png",
-    "sjuv2te5q5bf1.png",
-    "i9rplwjvcxyf1.png",
-    "tnqn7352xppf1.png",
-    "end4-2-summer.mp4",
-    "x3u4owrw4imf1.png",
-    "gjmfgsk2aoff1.png",
-    "pd8y5jw152ye1.png",
-    "63yyxbbgwa8f1.png",
-    "9xc2jqc835mf1.png",
-    "e0jhxzf0fnge1.png",
-    "xx1j09jbo29e1.png",
-    "flicko-1-winter.mp4",
-    "f91jnxeg8noe1.png",
-    "3ecyc7e0kbkf1.png",
-    "ra64tqzd4l5f1.png",
-    "zav3qtuabgkf1.png",
-    "imapvj1e1vye1.png",
-    "xkq45k3jxf4e1.png",
-    "9okc2wxxpjjf1.png",
-    "kvtquebecg9e1.png",
-    "8y4da2akmtif1.png",
-    "sm2hnhcbatmf1.png",
-    "x9ok4wq9eh8e1.png",
-    "27tpuqu5dx7f1.png",
-    "znjoh9u4tdmf1.png",
-    "gnqh02r1tkwe1.png",
-    "4zwt2mwmaekf1.png",
-    "gd0l3tx5m3xe1.png",
-    "np1ki01mg3ee1.png",
-    "wch29epvpvaf1.png",
-    "19td3kw9xzae1.png",
-    "dcwrgcjkw1gf1.png",
-    "8n7see69xmnf1.png",
-    "87uz58jmbj8f1.png",
-    "fp2x8ix8uznf1.png",
-    "l269401869xe1.png",
-    "9k55wn4k97lf1.png",
-    "1gcgwscmfgef1.png",
-    "flafy-1-winter.mp4",
-    "nmxkw5lsua8f1.png",
-    "5w85prox9kgf1.png",
-    "q54tuo7csklf1.png",
-    "dwpyn2pn5rtf1.png",
-    "s4rslrr3kd5f1.png",
-    "w1mp31p40d3e1.png"
-]
+const media = [
+    {
+        "name": "0xfva9h3l88e1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "1vwmask1bq9f1.png",
+        "type": "image",
+        "aspectRatio": 0.533
+    },
+    {
+        "name": "c3kzfskccxhf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "xooc2p4l8jee1.png",
+        "type": "image",
+        "aspectRatio": 1.779
+    },
+    {
+        "name": "soer3eju7bxe1.png",
+        "type": "image",
+        "aspectRatio": 1.416
+    },
+    {
+        "name": "zg0hoz8zt9se1.png",
+        "type": "image",
+        "aspectRatio": 1.004
+    },
+    {
+        "name": "xaezhstzmnpe1.png",
+        "type": "image",
+        "aspectRatio": 1.6
+    },
+    {
+        "name": "sjuv2te5q5bf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "i9rplwjvcxyf1.png",
+        "type": "image",
+        "aspectRatio": 1.776
+    },
+    {
+        "name": "tnqn7352xppf1.png",
+        "type": "image",
+        "aspectRatio": 1.716
+    },
+    {
+        "name": "end4-2-summer.mp4",
+        "type": "video",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "x3u4owrw4imf1.png",
+        "type": "image",
+        "aspectRatio": 1.8
+    },
+    {
+        "name": "gjmfgsk2aoff1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "pd8y5jw152ye1.png",
+        "type": "image",
+        "aspectRatio": 1.948
+    },
+    {
+        "name": "63yyxbbgwa8f1.png",
+        "type": "image",
+        "aspectRatio": 0.976
+    },
+    {
+        "name": "9xc2jqc835mf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "e0jhxzf0fnge1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "xx1j09jbo29e1.png",
+        "type": "image",
+        "aspectRatio": 1.02
+    },
+    {
+        "name": "flicko-1-winter.mp4",
+        "type": "video",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "f91jnxeg8noe1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "3ecyc7e0kbkf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "ra64tqzd4l5f1.png",
+        "type": "image",
+        "aspectRatio": 1.368
+    },
+    {
+        "name": "zav3qtuabgkf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "imapvj1e1vye1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "xkq45k3jxf4e1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "9okc2wxxpjjf1.png",
+        "type": "image",
+        "aspectRatio": 1.6
+    },
+    {
+        "name": "kvtquebecg9e1.png",
+        "type": "image",
+        "aspectRatio": 1.779
+    },
+    {
+        "name": "8y4da2akmtif1.png",
+        "type": "image",
+        "aspectRatio": 1.779
+    },
+    {
+        "name": "sm2hnhcbatmf1.png",
+        "type": "image",
+        "aspectRatio": 2.165
+    },
+    {
+        "name": "x9ok4wq9eh8e1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "27tpuqu5dx7f1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "znjoh9u4tdmf1.png",
+        "type": "image",
+        "aspectRatio": 1.779
+    },
+    {
+        "name": "gnqh02r1tkwe1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "4zwt2mwmaekf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "gd0l3tx5m3xe1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "np1ki01mg3ee1.png",
+        "type": "image",
+        "aspectRatio": 1.6
+    },
+    {
+        "name": "wch29epvpvaf1.png",
+        "type": "image",
+        "aspectRatio": 1.781
+    },
+    {
+        "name": "19td3kw9xzae1.png",
+        "type": "image",
+        "aspectRatio": 1.779
+    },
+    {
+        "name": "dcwrgcjkw1gf1.png",
+        "type": "image",
+        "aspectRatio": 2.3
+    },
+    {
+        "name": "8n7see69xmnf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "87uz58jmbj8f1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "fp2x8ix8uznf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "l269401869xe1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "9k55wn4k97lf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "1gcgwscmfgef1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "flafy-1-winter.mp4",
+        "type": "video",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "nmxkw5lsua8f1.png",
+        "type": "image",
+        "aspectRatio": 0.605
+    },
+    {
+        "name": "5w85prox9kgf1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "q54tuo7csklf1.png",
+        "type": "image",
+        "aspectRatio": 6.316
+    },
+    {
+        "name": "dwpyn2pn5rtf1.png",
+        "type": "image",
+        "aspectRatio": 1.599
+    },
+    {
+        "name": "s4rslrr3kd5f1.png",
+        "type": "image",
+        "aspectRatio": 1.778
+    },
+    {
+        "name": "w1mp31p40d3e1.png",
+        "type": "image",
+        "aspectRatio": 0.825
+    }
+];
 
 const headings = [
     "Developer Workspace",
@@ -155,17 +363,23 @@ const revealSingle = (el, index = 0, baseDelay = 100) => {
     }, delay + duration)
 };
 
-function isVideo(filename) {
-    return /\.(mp4|webm|mov|m4v|ogg)$/i.test(filename);
-}
-
 const promises = []
 
 document.addEventListener("DOMContentLoaded", async () => {
     const grid = document.querySelector(".gallery-grid");
 
-    images.forEach((file) => {
-        const name = file.split("/").pop();
+    const width = grid.clientWidth;
+    const padding = parseInt(getComputedStyle(grid).padding.split(" ").pop().replace("px", ""));
+    console.log(padding);
+
+    const cols = getComputedStyle(grid).columns;
+    const gap = parseInt(getComputedStyle(grid).gap.replace("px", ""));
+
+    const columnWidth = (width - 2 * padding - (cols - 1) * gap) / cols;
+
+    media.forEach((file) => {
+        const { name, type, aspectRatio } = file;
+
         const h = hashText(name);
         const title = pick(headings, h);
         const desc = pick(descriptions, h >> 2, 3);
@@ -175,9 +389,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         article.setAttribute("data-reveal", "");
 
         const src = `./public/hyprland/${name}`;
-        const mediaTag = isVideo(name)
-            ? `<video src="${src}" muted loop playsinline></video>`
-            : `<img src="${src}" alt="${title}">`;
+        const mediaTag = type === "video"
+            ? `<video preload="metadata" width=${columnWidth}px height=${columnWidth / aspectRatio}px src="${src}" muted loop playsinline></video>`
+            : `<img width=${columnWidth}px height=${columnWidth / aspectRatio}px src="${src}" alt="${title}" loading="lazy" />`;
 
         article.innerHTML = `
       ${mediaTag}
@@ -188,13 +402,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const image = article.querySelector("img")
 
         if (image) {
-            const promise = new Promise((resolve, reject) => {
-                setTimeout(reject, 2000);
-                image.addEventListener("load", () => {
-                    resolve();
-                })
-            });
-            promises.push(promise)
+            const skeleton = document.createElement("div")
+            skeleton.classList.add("skeleton");
+
+            article.appendChild(skeleton);
+
+            image.addEventListener("load", () => {
+                article.classList.add("loaded");
+            })
         }
 
         const video = article.querySelector("video")
@@ -210,7 +425,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             })
         }
 
-        if (isVideo(file)) article.classList.add("video");
+        if (type === "video") article.classList.add("video");
 
         grid.appendChild(article);
     });
